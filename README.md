@@ -18,3 +18,7 @@ npm run build   # результат в _site/
 ## Правки
 
 Нашли ошибку или хотите дополнить — откройте issue или pull request.
+
+## Публикация
+
+Пуш в `main` → GitHub Actions (`.github/workflows/build.yml`) собирает сайт и кладёт статику в ветку `site`. Сервер раз в 5 минут подтягивает `site` (systemd-таймер `aiconsult-docs-pull`) — через несколько минут правка видна на https://alpha.rag.itees.ru/docs/.
