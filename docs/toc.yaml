@@ -1,0 +1,33 @@
+title: AIConsult API
+href: index.md
+items:
+  - name: Обзор
+    href: index.md
+  - name: Руководство
+    items:
+      - name: "Быстрый старт"
+        href: articles/quickstart.md
+      - name: "Аутентификация"
+        href: articles/auth.md
+      - name: "Поиск: фрагменты vs объекты"
+        href: articles/search.md
+      - name: "Профили генерации"
+        href: articles/profiles.md
+      - name: "Обычный JSON-ответ (sync)"
+        href: articles/sync-answer.md
+      - name: "Потоковый ответ (SSE)"
+        href: articles/sse.md
+      - name: "Фильтры object search"
+        href: articles/filters.md
+      - name: "Квоты и лимиты запросов"
+        href: articles/quotas.md
+      - name: "OpenAI-совместимый Chat Completions"
+        href: articles/openai.md
+      - name: "Ошибки"
+        href: articles/errors.md
+  - name: Справочник методов
+    include:
+      path: api
+      includers:
+        - name: openapi
+          input: api/openapi.yaml
