@@ -7,7 +7,7 @@
       "name": "AIConsult Support",
       "email": "support@itees.ru"
     },
-    "description": "# AIConsult API\n\nREST API платформы AIConsult (RAG по базам знаний Битрикс24). Используется\nботами и сторонними интеграциями по ключу `aic_live_...`, выданному в кабинете.\n\n## Быстрый старт\n\n1. **Получите ключ.** В приложении AIConsult откройте «Ключи API» и создайте\n   ключ. Скопируйте показанное один раз значение вида `aic_live_abc123def456...`.\n2. **Заголовки.** В каждом запросе обязательны два заголовка:\n   - `Authorization: Bearer aic_live_abc123def456...` — ваш ключ. Префикс\n     `Bearer ` с пробелом обязателен, без него — `401 unauthorized`.\n   - `Content-Type: application/json` — для всех `POST`-эндпойнтов с\n     телом. Любой другой Content-Type (или его отсутствие при наличии\n     тела) — `415 unsupported_media_type`. Это строгое соблюдение\n     RFC 9110: API ожидает JSON и явно отказывает остальному.\n3. **Первый запрос** — список доступных баз знаний:\n   ```bash\n   curl -H \"Authorization: Bearer aic_live_abc123def456...\" \\\n     https://rag.itees.ru/api/v1/knowledge-bases\n   ```\n4. **Сценарий бота (поиск по тексту).** Получить `kb_id` из `/knowledge-bases` →\n   искать фрагменты `POST /search/chunks` → сгенерировать ответ\n   `POST /llm/answer` (обычный JSON одним ответом).\n5. **Сценарий бота (поиск по объектам Битрикса).** Для баз знаний типа\n   `bitrix_tasks` / `bitrix_smart_process` доступен объектный поиск:\n   `POST /search/objects` возвращает структурированные объекты (задачи /\n   элементы SP) с их `metadata`, а `POST /search/objects/answer` отдаёт те\n   же объекты вместе с AI-резюме одной JSON-структурой.\n\nСтриминговые варианты для интеграций, которым важен живой вывод —\n`POST /llm/answer-stream` и `POST /search/objects/answer-stream` (см. ниже).\n\n## Аутентификация\n\nВсе эндпойнты (кроме `GET /health`) требуют заголовок\n`Authorization: Bearer <ключ>` — **префикс `Bearer ` с пробелом\nобязателен**, без него запрос вернёт `401 unauthorized`. Для\n`POST`-эндпойнтов с телом обязателен `Content-Type: application/json` —\nлюбой другой Content-Type или его отсутствие → `415\nunsupported_media_type` (строго по RFC 9110).\n\n403 на `/api/v1/*` бывает по двум независимым причинам, не путайте их:\n\n- **Ключ не имеет нужного permission** (`insufficient_scope`). У каждого\n  ключа есть набор permissions из `query` / `write` / `admin`, и у каждого\n  эндпойнта — свой минимальный требуемый permission (указан в описании\n  операции). Сюда же относится поиск и генерация (`/search/*`, `/llm/*`) —\n  все они требуют permission `query`.\n- **Ключ ограничен списком баз знаний** (`forbidden_kb`). Это применимо\n  только к эндпойнтам поиска и генерации (`/search/*`, `/llm/*`) — если у\n  ключа задан whitelist баз знаний (`allowed_kb_ids`) и переданный в теле\n  `kb_id` в него не входит. У остальных (management) эндпойнтов такого\n  whitelist-контроля нет — 403 там означает только недостаток permission.\n\n## Поиск: фрагменты vs объекты\n\n- **`/search/chunks` + `/llm/answer`** — generic RAG по любым типам баз\n  знаний. Возвращает сырые фрагменты текста и (опционально) AI-ответ по ним.\n  Цитаты в ответе — на конкретные фрагменты документов.\n- **`/search/objects` + `/search/objects/answer`** — для подключённых\n  объектов Битрикса (задачи, в будущем — Smart Process). Возвращает целые\n  объекты (с `source_id`, `metadata`, `score`), а не фрагменты. AI-ответ\n  строится по объекту в целом и ссылается на `source_id`. Доступен только\n  для `kb_type` ∈ {`bitrix_tasks`, `bitrix_smart_process`} и только если\n  object search включён для тенанта (иначе — `404 not_found`).\n\n## Профили генерации\n\nДлина ответа, количество чанков в контексте, креативность модели и\nдополнение к системному промпту заданы в **профилях генерации** —\nименованных пресетах на уровне базы знаний. У каждой базы знаний есть\nсписок профилей (минимум один помечен «по умолчанию»), редактируется в\nкабинете AIConsult (вкладка «Расширенные настройки» базы знаний).\n\nЛюбой эндпойнт генерации AI-ответа (`/llm/answer`, `/llm/answer-stream`,\n`/search/objects/answer`, `/search/objects/answer-stream`) принимает\nопциональные поля в теле запроса:\n\n- `profile_id` (string, до 64 символов) — id профиля. Если не указан,\n  используется профиль с `is_default: true`.\n- `max_tokens` (int, 0…8000) — переопределяет длину ответа из профиля.\n  `0` = без лимита (модель сама решит).\n- `top_k` (int, 1…50) — переопределяет количество фрагментов в контексте.\n- `temperature` (number, 0…1) — переопределяет креативность.\n\nInline-параметры побеждают значения профиля для конкретного запроса.\nЕсли `profile_id` не существует в базе знаний, тихо подставляется\ndefault — запрос не падает.\n\n## Обычный JSON-ответ (sync)\n\n`POST /llm/answer` и `POST /search/objects/answer` — это блокирующие вызовы:\nклиент шлёт запрос, ждёт пока модель закончит генерацию, получает один\nJSON с готовым ответом, найденными фрагментами/объектами, метаданными\nмодели и расходом токенов.\n\nСтруктура успешного ответа:\n```json\n{\"data\": {\n  \"state\": \"ok\",\n  \"answer\": \"По задаче [#4271] интеграция выполнена.\",\n  \"chunks\": [...]\n  \"model\": {\"provider\":\"yandex\",\"provider_label\":\"Yandex GPT\",\"model\":\"yandexgpt-lite\"},\n  \"usage\": {\"prompt_tokens\": 120, \"completion_tokens\": 40}\n}}\n```\n(в ответе `/search/objects/answer` вместо `chunks` — `objects` +\n`total_found` + `took_ms`).\n\nПоле `state` сигнализирует особые ситуации без HTTP-ошибки:\n- `ok` — есть AI-ответ.\n- `generation_disabled` — генерация выключена в настройках тенанта;\n  `answer = \"\"`, но `chunks` / `objects` всё равно возвращаются.\n\nТенанты без подключённого LLM-провайдера получают `409 llm_not_configured`.\n\n## Потоковый ответ (SSE)\n\n`POST /llm/answer-stream` и `POST /search/objects/answer-stream` возвращают\n`text/event-stream`. Каждое событие — строка `event: <тип>`, затем\n`data: <json>`, затем пустая строка.\n\nОба этих эндпойнта — `POST`-запросы с обязательным заголовком\n`Authorization`. Браузерный `EventSource` умеет делать только `GET` и не\nпозволяет задавать произвольные заголовки — поэтому он для них не\nподходит. Используйте `fetch` с потоковым чтением тела ответа:\n\n```js\nconst resp = await fetch('https://rag.itees.ru/api/v1/llm/answer-stream', {\n  method: 'POST',\n  headers: {\n    'Authorization': 'Bearer aic_live_abc123def456...',\n    'Content-Type': 'application/json',\n  },\n  body: JSON.stringify({ kb_id: '3f1c9e02-df34-4b8a-8c39-6f1b6a0f2b41', query: 'как настроить почту' }),\n});\nconst reader = resp.body.getReader();\nconst decoder = new TextDecoder();\nlet buffer = '';\nwhile (true) {\n  const { value, done } = await reader.read();\n  if (done) break;\n  buffer += decoder.decode(value, { stream: true });\n  // разбирайте buffer построчно по блокам \"event: ...\\ndata: ...\\n\\n\"\n}\n```\n\n`/llm/answer-stream` отдаёт: `chunks_done` (найденные фрагменты), серия\n`token` (куски ответа), `usage` (токены), `done`, `error`.\n\n`/search/objects/answer-stream` отдаёт: `objects` (найденные объекты с\n`metadata`, первым событием) → `model_info` (provider+model, если AI\nнастроен) → серия `token` → `done`. Если LLM не подключён у тенанта — после\n`objects` приходит `no_key` + `done` (объекты всё равно отдаются). Если\nгенерация выключена в настройках — `generation_disabled` + `done`. Heartbeat\nмежду токенами — `ping`. Любая ошибка после открытия потока — `error` (с\n`code`, `request_id`).\n\n## Фильтры object search\n\n`POST /search/objects` принимает массив `filters` в формате generic DSL:\n`[{\"field\": \"metadata.status_code\", \"op\": \"in\", \"value\": [\"2\",\"3\"]}]`.\nОператоры: `eq`, `in`, `gte`, `lte`. Допустимые поля строго ограничены\nper-`kb_type` allowlist'ом — чтобы интегратор не смог запросить\n`metadata.access_token` или другое payload-поле вне whitelist'а. Для\n`bitrix_tasks` разрешены: `metadata.status_code`, `metadata.group_id`,\n`metadata.stage_id`, `metadata.responsible_id`, `metadata.flow_id`,\n`metadata.tags`, `metadata.time_spent_seconds`, `metadata.closed_date`,\n`metadata.created_date`, `metadata.deadline`, `metadata.updated_date`. Для\nдат / времени работают только `eq`/`gte`/`lte`. Запрос вне allowlist'а —\n`422 invalid_filter_field` или `invalid_filter_operator`.\n\n## Квоты и лимиты запросов\n\nКвота (месячный лимит по тарифу) и rate limit (частота запросов в минуту\nна один ключ) — разные механизмы, не путайте их.\n\n### Квота\n\nЕсть два вида квот:\n\n- **`queries_per_month`** — общий лимит запросов к поиску/генерации и к\n  списку баз знаний. На этих эндпойнтах (`GET /knowledge-bases`,\n  `/search/*`, `/llm/*`) успешный ответ несёт заголовки `X-Quota-Limit` и\n  `X-Quota-Remaining`; при исчерпании — `402 quota_exceeded` с полями\n  `limit`, `current`, `cycle_ends_at`. Один запрос `/search/objects/answer`\n  тратит одну единицу квоты (как любой другой search-эндпойнт),\n  независимо от длины AI-ответа.\n- **Ресурс-специфичные квоты** (`knowledge_bases`, `qa_pairs`) — отдельный\n  лимит количества баз знаний / Q&A пар по тарифу. Проверяются только при\n  создании соответствующего ресурса; при исчерпании — тоже\n  `402 quota_exceeded`, но **без** заголовков `X-Quota-*` (текущее\n  использование смотрите через `GET /tenant`).\n\nОстальные операции (удаление, чтение списков документов/Q&A, управление\nAPI-ключами) квоту не расходуют и `402` не возвращают.\n\n### Rate limit\n\nЗащита от чрезмерной частоты запросов на один API-ключ, не связана с\nтарифом. Три уровня по типу операции:\n\n- `query` (поиск, генерация ответов, `GET /tenant`, списки документов/Q&A,\n  `GET /documents/{docId}`) — 60 запросов/минуту.\n- `write` (создание/удаление баз знаний, документов, Q&A пар) —\n  30 запросов/минуту.\n- `admin` (управление API-ключами, удаление базы знаний) —\n  10 запросов/минуту.\n\nПри превышении — `429 too_many_requests` с заголовками `Retry-After`,\n`X-RateLimit-Limit`, `X-RateLimit-Remaining` (два последних приходят и на\nобычных успешных ответах затронутых эндпойнтов). Исключение —\n`GET /knowledge-bases`, для которого отдельный rate limit пока не\nнастроен.\n\n## OpenAI-совместимый Chat Completions\n\n`POST /kb/{kbId}/chat/completions` — альтернативный вход в RAG поверх того\nже поиска, что и `/llm/answer`, но в форме, совместимой с OpenAI Chat\nCompletions API. Предназначен для готовых OpenAI SDK (`openai` для\nPython/Node, LangChain и т.п.) — их достаточно переключить на этот\n`base_url`, не переписывая код вызова.\n\n**Совместимость с OpenAI-клиентами.** Стандартный OpenAI SDK всегда шлёт\nзапрос на `{base_url}/chat/completions` — поэтому `base_url` клиента\nуказывайте с уже подставленным `kb_id`:\n- `base_url` = `https://rag.itees.ru/api/v1/kb/<kb_id>`;\n- `api_key` = ваш `aic_live_…` ключ (клиент сам добавит `Authorization: Bearer`).\n\nПоле `model` в теле запроса не выбирает базу знаний (это делает путь) —\nоно необязательное и сейчас ни на что не влияет, кроме эха в ответе (см.\nниже). Поле `stream` в теле принимается валидацией, но **пока не\nреализовано** — ответ всегда обычный JSON `chat.completion` независимо от\nзначения `stream` (потоковый вариант в разработке).\n\nВ отличие от остальных v1 эндпойнтов этот **специально не переиспользует**\nобщий формат ошибок (`{\"error\":{\"code\",\"message\",...}}`) — вместо этого\nотдаёт ошибки в конверте OpenAI (`{\"error\":{\"message\",\"type\",\"param\",\"code\"}}`),\nчтобы `try/except openai.APIError` в клиентском коде продолжал работать\nбез изменений.\n\nПоддерживаются только базы знаний с `kb_type` ∈ {`knowledge_base`,\n`bitrix_disk_folder`} (документные корпуса). `bitrix_tasks` /\n`bitrix_smart_process` — `422 unsupported_kb_type` (для них есть отдельный\n`/search/objects/answer`).\n\n### Тело запроса\n\n- `messages` (обязательно) — массив `{role, content}`, 1…50 элементов.\n  `role` ∈ `system`/`user`/`assistant`; `content` — непустая строка до\n  16000 символов. Системные сообщения (`role: system`) склеиваются и\n  используются как персона бота (дополнение к системному промпту базы\n  знаний); сообщения `assistant`/`user` формируют историю диалога для\n  переформулировки поискового запроса. **Обязательно** хотя бы одно\n  сообщение с `role: user` — это и есть текущий вопрос (последнее по\n  порядку `user`-сообщение).\n- `model` (опционально, строка ≤128 символов) — зарезервировано под\n  будущий выбор модели, сейчас ни на что не влияет; эхо этого значения (или\n  публичный алиас — см. ниже) возвращается в поле `model` ответа.\n- `temperature`, `max_tokens`, `top_k`, `profile_id` — те же\n  override-параметры профиля генерации, что и у `/llm/answer` (см. раздел\n  «Профили генерации»); `temperature` здесь имеет диапазон `0…2`\n  (OpenAI-конвенция), внутри клэмпится к диапазону провайдера.\n- `generation_window` (int, 1…25) — глубина истории в ходах пользователя\n  для контекста генерации; по умолчанию 10.\n\n### Ответ — `chat.completion`\n\nСтандартная OpenAI-структура `{id, object, created, model, choices, usage}`\nплюс два расширения:\n\n- **`x_state`** — сигнализирует, чем на самом деле является\n  `choices[0].message.content`:\n  | `x_state` | Значение |\n  |---|---|\n  | `answered` | Настоящий ответ модели по найденным фрагментам. |\n  | `generation_disabled` | Генерация выключена в настройках тенанта — `content` собран из фрагментов, LLM не вызывался. |\n  | `search_only` | LLM-провайдер не подключён у тенанта — `content` собран из фрагментов. |\n  | `generation_failed` | Провайдер вызывался, но упал или вернул пустой текст — `content` собран из фрагментов. |\n  | `no_results` | Поиск не нашёл ничего — `content` — заглушка, `sources` пуст. |\n\n  Для всех значений, кроме `answered`, поле `model` в ответе — публичный\n  алиас `aiconsult-rag-search-only` (никогда не внутреннее имя вендора/модели).\n- **`sources`** — найденные фрагменты. Санитизация — аналогичная\n  `/llm/answer` (`V1Chunk`), но набор полей **не идентичен**: здесь `rank`,\n  `id`, `score`, `text`, `source_type`, `source_id`, отфильтрованный\n  `system_metadata`, опциональный `document_filename`, опциональный\n  `citation` — но **без** `custom_metadata` (default-deny). Точная схема —\n  `V1ChatSource`.\n\n### Ошибки\n\nГейты контроллера (403/404/422/503) отдают OpenAI-конверт\n`{\"error\":{\"message\",\"type\",\"param\",\"code\"}}`:\n- `403 insufficient_scope` — у ключа нет разрешения `query`.\n- `403 forbidden_kb` — база знаний вне whitelist'а ключа.\n- `404 unknown_kb` — база знаний не найдена (или `kb_id` не uuid).\n- `422 invalid_request` — не прошла валидация тела (пустой `content`, нет\n  ни одного `user`-сообщения и т.п.).\n- `422 unsupported_kb_type` — `kb_type` базы знаний не поддерживает чат\n  (только `knowledge_base`/`bitrix_disk_folder`).\n- `422 unsupported_value` — использовано неподдерживаемое OpenAI-поле\n  (`n>1`, `response_format.type=json_object`, `tool_choice=required`).\n- `503 search_failed` (тип `server_error`) — поисковый бэкенд недоступен.\n\n**Важное исключение:** `429` (тарифная квота) отрабатывает раньше\nконтроллера, в общей `PlatformQuotaMiddleware` — как и у остальных v1\nэндпойнтов, это **обычный** конверт `{\"error\":{\"code\":\"quota_exceeded\",\n\"message\",\"limit\",\"current\",\"cycle_ends_at\"}}` (НЕ OpenAI-форма), плюс\nзаголовки `X-Quota-Limit`/`X-Quota-Remaining`. Клиентам на OpenAI SDK,\nкоторые парсят `error.type`, стоит иметь это в виду отдельно.\n\n## Ошибки\n\nЕдиный формат: `{\"error\":{\"code\":\"...\",\"message\":\"...\"}}`. Частые коды:\n`unauthorized` (401), `insufficient_scope` (403), `forbidden_kb` (403),\n`kb_not_found` (404), `not_found` (404 — ресурс не найден, либо object\nsearch выключен для тенанта), `llm_not_configured` (409),\n`unsupported_media_type` (415 — Content-Type не application/json),\n`kb_type_mismatch` / `validation_failed` (422),\n`invalid_filter_field` / `invalid_filter_operator` (422),\n`quota_exceeded` (402), `too_many_requests` (429), `search_failed` (502).\n"
+    "description": "# AIConsult API\n\nREST API платформы AIConsult (RAG по базам знаний Битрикс24). Используется\nботами и сторонними интеграциями по ключу `aic_live_...`, выданному в кабинете.\n\n## Быстрый старт\n\n1. **Получите ключ.** В приложении AIConsult откройте «Ключи API» и создайте\n   ключ. Скопируйте показанное один раз значение вида `aic_live_abc123def456...`.\n2. **Заголовки.** В каждом запросе обязательны два заголовка:\n   - `Authorization: Bearer aic_live_abc123def456...` — ваш ключ. Префикс\n     `Bearer ` с пробелом обязателен, без него — `401 unauthorized`.\n   - `Content-Type: application/json` — для всех `POST`-эндпойнтов с\n     телом. Любой другой Content-Type (или его отсутствие при наличии\n     тела) — `415 unsupported_media_type`. Это строгое соблюдение\n     RFC 9110: API ожидает JSON и явно отказывает остальному.\n3. **Первый запрос** — список доступных баз знаний:\n   ```bash\n   curl -H \"Authorization: Bearer aic_live_abc123def456...\" \\\n     https://rag.itees.ru/api/v1/knowledge-bases\n   ```\n4. **Сценарий бота (поиск по тексту).** Получить `kb_id` из `/knowledge-bases` →\n   искать фрагменты `POST /search/chunks` → сгенерировать ответ\n   `POST /llm/answer` (обычный JSON одним ответом).\n5. **Сценарий бота (поиск по объектам Битрикса).** Для баз знаний типа\n   `bitrix_tasks` / `bitrix_smart_process` доступен объектный поиск:\n   `POST /search/objects` возвращает структурированные объекты (задачи /\n   элементы SP) с их `metadata`, а `POST /search/objects/answer` отдаёт те\n   же объекты вместе с AI-резюме одной JSON-структурой.\n\nСтриминговые варианты для интеграций, которым важен живой вывод —\n`POST /llm/answer-stream` и `POST /search/objects/answer-stream` (см. ниже).\n\n## Аутентификация\n\nВсе эндпойнты (кроме `GET /health`) требуют заголовок\n`Authorization: Bearer <ключ>` — **префикс `Bearer ` с пробелом\nобязателен**, без него запрос вернёт `401 unauthorized`. Для\n`POST`-эндпойнтов с телом обязателен `Content-Type: application/json` —\nлюбой другой Content-Type или его отсутствие → `415\nunsupported_media_type` (строго по RFC 9110).\n\n403 на `/api/v1/*` бывает по двум независимым причинам, не путайте их:\n\n- **Ключ не имеет нужного permission** (`insufficient_scope`). У каждого\n  ключа есть набор permissions из `query` / `write` / `admin`, и у каждого\n  эндпойнта — свой минимальный требуемый permission (указан в описании\n  операции). Сюда же относится поиск и генерация (`/search/*`, `/llm/*`) —\n  все они требуют permission `query`.\n- **Ключ ограничен списком баз знаний** (`forbidden_kb`). Это применимо\n  только к эндпойнтам поиска и генерации (`/search/*`, `/llm/*`) — если у\n  ключа задан whitelist баз знаний (`allowed_kb_ids`) и переданный в теле\n  `kb_id` в него не входит. У остальных (management) эндпойнтов такого\n  whitelist-контроля нет — 403 там означает только недостаток permission.\n\n## Поиск: фрагменты vs объекты\n\n- **`/search/chunks` + `/llm/answer`** — generic RAG по любым типам баз\n  знаний. Возвращает сырые фрагменты текста и (опционально) AI-ответ по ним.\n  Цитаты в ответе — на конкретные фрагменты документов.\n- **`/search/objects` + `/search/objects/answer`** — для подключённых\n  объектов Битрикса (задачи, в будущем — Smart Process). Возвращает целые\n  объекты (с `source_id`, `metadata`, `score`), а не фрагменты. AI-ответ\n  строится по объекту в целом и ссылается на `source_id`. Доступен только\n  для `kb_type` ∈ {`bitrix_tasks`, `bitrix_smart_process`} и только если\n  object search включён для тенанта (иначе — `404 not_found`).\n\n## Профили генерации\n\nДлина ответа, количество чанков в контексте, креативность модели и\nдополнение к системному промпту заданы в **профилях генерации** —\nименованных пресетах на уровне базы знаний. У каждой базы знаний есть\nсписок профилей (минимум один помечен «по умолчанию»), редактируется в\nкабинете AIConsult (вкладка «Расширенные настройки» базы знаний).\n\nЛюбой эндпойнт генерации AI-ответа (`/llm/answer`, `/llm/answer-stream`,\n`/search/objects/answer`, `/search/objects/answer-stream`) принимает\nопциональные поля в теле запроса:\n\n- `profile_id` (string, до 64 символов) — id профиля. Если не указан,\n  используется профиль с `is_default: true`.\n- `max_tokens` (int, 0…8000) — переопределяет длину ответа из профиля.\n  `0` = без лимита (модель сама решит).\n- `top_k` (int, 1…50) — переопределяет количество фрагментов в контексте.\n- `temperature` (number, 0…1) — переопределяет креативность.\n\nInline-параметры побеждают значения профиля для конкретного запроса.\nЕсли `profile_id` не существует в базе знаний, тихо подставляется\ndefault — запрос не падает.\n\n## Обычный JSON-ответ (sync)\n\n`POST /llm/answer` и `POST /search/objects/answer` — это блокирующие вызовы:\nклиент шлёт запрос, ждёт пока модель закончит генерацию, получает один\nJSON с готовым ответом, найденными фрагментами/объектами, метаданными\nмодели и расходом токенов.\n\nСтруктура успешного ответа:\n```json\n{\"data\": {\n  \"state\": \"ok\",\n  \"answer\": \"По задаче [#4271] интеграция выполнена.\",\n  \"chunks\": [...]\n  \"model\": {\"provider\":\"yandex\",\"provider_label\":\"Yandex GPT\",\"model\":\"yandexgpt-lite\"},\n  \"usage\": {\"prompt_tokens\": 120, \"completion_tokens\": 40}\n}}\n```\n(в ответе `/search/objects/answer` вместо `chunks` — `objects` +\n`total_found` + `took_ms`).\n\nПоле `state` сигнализирует особые ситуации без HTTP-ошибки:\n- `ok` — есть AI-ответ.\n- `generation_disabled` — генерация выключена в настройках тенанта;\n  `answer = \"\"`, но `chunks` / `objects` всё равно возвращаются.\n\nТенанты без подключённого LLM-провайдера получают `409 llm_not_configured`.\n\n## Потоковый ответ (SSE)\n\n`POST /llm/answer-stream` и `POST /search/objects/answer-stream` возвращают\n`text/event-stream`. Каждое событие — строка `event: <тип>`, затем\n`data: <json>`, затем пустая строка.\n\nОба этих эндпойнта — `POST`-запросы с обязательным заголовком\n`Authorization`. Браузерный `EventSource` умеет делать только `GET` и не\nпозволяет задавать произвольные заголовки — поэтому он для них не\nподходит. Используйте `fetch` с потоковым чтением тела ответа:\n\n```js\nconst resp = await fetch('https://rag.itees.ru/api/v1/llm/answer-stream', {\n  method: 'POST',\n  headers: {\n    'Authorization': 'Bearer aic_live_abc123def456...',\n    'Content-Type': 'application/json',\n  },\n  body: JSON.stringify({ kb_id: '3f1c9e02-df34-4b8a-8c39-6f1b6a0f2b41', query: 'как настроить почту' }),\n});\nconst reader = resp.body.getReader();\nconst decoder = new TextDecoder();\nlet buffer = '';\nwhile (true) {\n  const { value, done } = await reader.read();\n  if (done) break;\n  buffer += decoder.decode(value, { stream: true });\n  // разбирайте buffer построчно по блокам \"event: ...\\ndata: ...\\n\\n\"\n}\n```\n\n`/llm/answer-stream` отдаёт: `chunks_done` (найденные фрагменты), серия\n`token` (куски ответа), `usage` (токены), `done`, `error`.\n\n`/search/objects/answer-stream` отдаёт: `objects` (найденные объекты с\n`metadata`, первым событием) → `model_info` (provider+model, если AI\nнастроен) → серия `token` → `done`. Если LLM не подключён у тенанта — после\n`objects` приходит `no_key` + `done` (объекты всё равно отдаются). Если\nгенерация выключена в настройках — `generation_disabled` + `done`. Heartbeat\nмежду токенами — `ping`. Любая ошибка после открытия потока — `error` (с\n`code`, `request_id`).\n\n## Фильтры object search\n\n`POST /search/objects` принимает массив `filters` в формате generic DSL:\n`[{\"field\": \"metadata.status_code\", \"op\": \"in\", \"value\": [\"2\",\"3\"]}]`.\nОператоры: `eq`, `in`, `gte`, `lte`. Допустимые поля строго ограничены\nper-`kb_type` allowlist'ом — чтобы интегратор не смог запросить\n`metadata.access_token` или другое payload-поле вне whitelist'а. Для\n`bitrix_tasks` разрешены: `metadata.status_code`, `metadata.group_id`,\n`metadata.stage_id`, `metadata.responsible_id`, `metadata.flow_id`,\n`metadata.tags`, `metadata.time_spent_seconds`, `metadata.closed_date`,\n`metadata.created_date`, `metadata.deadline`, `metadata.updated_date`. Для\nдат / времени работают только `eq`/`gte`/`lte`. Запрос вне allowlist'а —\n`422 invalid_filter_field` или `invalid_filter_operator`.\n\n## Квоты и лимиты запросов\n\nКвота (месячный лимит по тарифу) и rate limit (частота запросов в минуту\nна один ключ) — разные механизмы, не путайте их.\n\n### Квота\n\nЕсть два вида квот:\n\n- **`queries_per_month`** — общий лимит запросов к поиску/генерации и к\n  списку баз знаний. На этих эндпойнтах (`GET /knowledge-bases`,\n  `/search/*`, `/llm/*`) успешный ответ несёт заголовки `X-Quota-Limit` и\n  `X-Quota-Remaining`; при исчерпании — `402 quota_exceeded` с полями\n  `limit`, `current`, `cycle_ends_at`. Один запрос `/search/objects/answer`\n  тратит одну единицу квоты (как любой другой search-эндпойнт),\n  независимо от длины AI-ответа.\n- **Ресурс-специфичные квоты** (`knowledge_bases`, `qa_pairs`) — отдельный\n  лимит количества баз знаний / Q&A пар по тарифу. Проверяются только при\n  создании соответствующего ресурса; при исчерпании — тоже\n  `402 quota_exceeded`, но **без** заголовков `X-Quota-*` (текущее\n  использование смотрите через `GET /tenant`).\n\nОстальные операции (удаление, чтение списков документов/Q&A, управление\nAPI-ключами) квоту не расходуют и `402` не возвращают.\n\n### Rate limit\n\nЗащита от чрезмерной частоты запросов на один API-ключ, не связана с\nтарифом. Три уровня по типу операции:\n\n- `query` (поиск, генерация ответов, `GET /tenant`, списки документов/Q&A,\n  `GET /documents/{docId}`) — 60 запросов/минуту.\n- `write` (создание/удаление баз знаний, документов, Q&A пар) —\n  30 запросов/минуту.\n- `admin` (управление API-ключами, удаление базы знаний) —\n  10 запросов/минуту.\n\nПри превышении — `429 too_many_requests` с заголовками `Retry-After`,\n`X-RateLimit-Limit`, `X-RateLimit-Remaining` (два последних приходят и на\nобычных успешных ответах затронутых эндпойнтов). Исключение —\n`GET /knowledge-bases`, для которого отдельный rate limit пока не\nнастроен.\n\n## OpenAI-совместимый Chat Completions\n\n`POST /kb/{kbId}/chat/completions` — альтернативный вход в RAG поверх того\nже поиска, что и `/llm/answer`, но в форме, совместимой с OpenAI Chat\nCompletions API. Предназначен для готовых OpenAI SDK (`openai` для\nPython/Node, LangChain и т.п.) — их достаточно переключить на этот\n`base_url`, не переписывая код вызова.\n\n**Совместимость с OpenAI-клиентами.** Стандартный OpenAI SDK всегда шлёт\nзапрос на `{base_url}/chat/completions` — поэтому `base_url` клиента\nуказывайте с уже подставленным `kb_id`:\n- `base_url` = `https://rag.itees.ru/api/v1/kb/<kb_id>`;\n- `api_key` = ваш `aic_live_…` ключ (клиент сам добавит `Authorization: Bearer`).\n\nПоле `model` в теле запроса не выбирает базу знаний (это делает путь) —\nоно необязательное и сейчас ни на что не влияет, кроме эха в ответе (см.\nниже). Поле `stream` в теле принимается валидацией, но **пока не\nреализовано** — ответ всегда обычный JSON `chat.completion` независимо от\nзначения `stream` (потоковый вариант в разработке).\n\nВ отличие от остальных v1 эндпойнтов этот **специально не переиспользует**\nобщий формат ошибок (`{\"error\":{\"code\",\"message\",...}}`) — вместо этого\nотдаёт ошибки в конверте OpenAI (`{\"error\":{\"message\",\"type\",\"param\",\"code\"}}`),\nчтобы `try/except openai.APIError` в клиентском коде продолжал работать\nбез изменений.\n\nПоддерживаются только базы знаний с `kb_type` ∈ {`knowledge_base`,\n`bitrix_disk_folder`} (документные корпуса). `bitrix_tasks` /\n`bitrix_smart_process` — `422 unsupported_kb_type` (для них есть отдельный\n`/search/objects/answer`).\n\n### Тело запроса\n\n- `messages` (обязательно) — массив `{role, content}`, 1…50 элементов.\n  `role` ∈ `system`/`user`/`assistant`; `content` — непустая строка до\n  16000 символов. Системные сообщения (`role: system`) склеиваются и\n  используются как персона бота (дополнение к системному промпту базы\n  знаний); сообщения `assistant`/`user` формируют историю диалога для\n  переформулировки поискового запроса. **Обязательно** хотя бы одно\n  сообщение с `role: user` — это и есть текущий вопрос (последнее по\n  порядку `user`-сообщение).\n- `model` (опционально, строка ≤128 символов) — зарезервировано под\n  будущий выбор модели, сейчас ни на что не влияет; эхо этого значения (или\n  публичный алиас — см. ниже) возвращается в поле `model` ответа.\n- `temperature`, `max_tokens`, `top_k`, `profile_id` — те же\n  override-параметры профиля генерации, что и у `/llm/answer` (см. раздел\n  «Профили генерации»); `temperature` здесь имеет диапазон `0…2`\n  (OpenAI-конвенция), внутри клэмпится к диапазону провайдера.\n- `generation_window` (int, 1…25) — глубина истории в ходах пользователя\n  для контекста генерации; по умолчанию 10.\n\n### Ответ — `chat.completion`\n\nСтандартная OpenAI-структура `{id, object, created, model, choices, usage}`\nплюс два расширения:\n\n- **`x_state`** — сигнализирует, чем на самом деле является\n  `choices[0].message.content`:\n  | `x_state` | Значение |\n  |---|---|\n  | `answered` | Настоящий ответ модели по найденным фрагментам. |\n  | `generation_disabled` | Генерация выключена в настройках тенанта — `content` собран из фрагментов, LLM не вызывался. |\n  | `search_only` | LLM-провайдер не подключён у тенанта — `content` собран из фрагментов. |\n  | `generation_failed` | Провайдер вызывался, но упал или вернул пустой текст — `content` собран из фрагментов. |\n  | `no_results` | Поиск не нашёл ничего — `content` — заглушка, `sources` пуст. |\n\n  Для всех значений, кроме `answered`, поле `model` в ответе — публичный\n  алиас `aiconsult-rag-search-only` (никогда не внутреннее имя вендора/модели).\n- **`sources`** — найденные фрагменты. Санитизация — аналогичная\n  `/llm/answer` (`V1Chunk`), но набор полей **не идентичен**: здесь `rank`,\n  `id`, `score`, `text`, `source_type`, `source_id`, отфильтрованный\n  `system_metadata`, опциональный `document_filename`, опциональный\n  `citation` — но **без** `custom_metadata` (default-deny). Точная схема —\n  `V1ChatSource`.\n\n### Ошибки\n\nГейты контроллера (403/404/422/503) отдают OpenAI-конверт\n`{\"error\":{\"message\",\"type\",\"param\",\"code\"}}`:\n- `403 insufficient_scope` — у ключа нет разрешения `query`.\n- `403 forbidden_kb` — база знаний вне whitelist'а ключа.\n- `404 unknown_kb` — база знаний не найдена (или `kb_id` не uuid).\n- `422 invalid_request` — не прошла валидация тела (пустой `content`, нет\n  ни одного `user`-сообщения и т.п.).\n- `422 unsupported_kb_type` — `kb_type` базы знаний не поддерживает чат\n  (только `knowledge_base`/`bitrix_disk_folder`).\n- `422 unsupported_value` — использовано неподдерживаемое OpenAI-поле\n  (`n>1`, `response_format.type=json_object`, `tool_choice=required`).\n- `503 search_failed` (тип `server_error`) — поисковый бэкенд недоступен.\n\n**Важное исключение:** `429` (тарифная квота) отрабатывает раньше\nконтроллера, в общей `PlatformQuotaMiddleware` — как и у остальных v1\nэндпойнтов, это **обычный** конверт `{\"error\":{\"code\":\"quota_exceeded\",\n\"message\",\"limit\",\"current\",\"cycle_ends_at\"}}` (НЕ OpenAI-форма), плюс\nзаголовки `X-Quota-Limit`/`X-Quota-Remaining`. Клиентам на OpenAI SDK,\nкоторые парсят `error.type`, стоит иметь это в виду отдельно.\n\n## Ошибки\n\nЕдиный формат: `{\"error\":{\"code\":\"...\",\"message\":\"...\"}}`. Частые коды:\n`unauthorized` (401), `insufficient_scope` (403), `forbidden_kb` (403),\n`kb_not_found` (404), `not_found` (404 — ресурс не найден, либо object\nsearch выключен для тенанта), `llm_not_configured` (409),\n`unsupported_media_type` (415 — Content-Type не application/json),\n`kb_type_mismatch` / `validation_failed` (422),\n`invalid_filter_field` / `invalid_filter_operator` (422),\n`quota_exceeded` (402), `too_many_requests` (429), `search_failed` (502).\n\n\n## Поиск от имени сотрудника\n\nТолько для ключей порталов Битрикс24. Заголовок `X-Employee-Id` — ID сотрудника на портале; поиск идёт с его правами, как в приложении. Администратора по ID определить нельзя: через API он ищет как обычный сотрудник.\n\n**Ключ `employee` держите на сервере; ID сотрудника берите из проверенного источника, а не из текста пользователя.**\n\nКлючу `employee` открыты только `GET /knowledge-bases`, `/search/*`, `/llm/*` и `/kb/{kbId}/chat/completions`; остальное — `403 employee_key_forbidden`. Ключ `full` без заголовка видит всю базу.\n\n- `400 employee_id_required` — ключ `employee` без заголовка.\n- `403 employee_not_found` — не число, нет на портале, уволен или не сотрудник (внешний пользователь). Увольнение вступает в силу в течение часа.\n- `403 disk_employee_unsupported` — база Диска: по ней через API от имени сотрудника искать нельзя.\n- `404 kb_not_found` — базы нет или она сотруднику закрыта (в том числе смарт-процессы); в `/kb/{kbId}/chat/completions` — `404 unknown_kb`, как без заголовка.\n- `503 access_not_ready` / `access_scope_missing` / `access_check_unavailable` — права ещё готовятся, приложению не хватает прав на портале или Битрикс24 не ответил. В потоковых методах приходит событием `error`.\n\nСписок баз с этим заголовком содержит только доступные сотруднику; баз Диска в нём нет, у баз задач нет счётчиков. Объектов на один поиск по базе задач — не больше 15; если часть прав проверить не удалось, в ответе `access_incomplete: true`."
   },
   "servers": [
     {
@@ -115,7 +115,7 @@
         "tags": [
           "Knowledge Bases"
         ],
-        "description": "Возвращает активные базы знаний тенанта. Если ключ ограничен\nwhitelist'ом (`allowed_kb_ids`), список фильтруется по нему без\nошибки — базы вне whitelist'а просто не попадают в выдачу.\n\nЕдинственный эндпойнт `/api/v1/*`, у которого нет проверки\npermission и нет отдельного rate limit — доступен любому валидному\nключу вне зависимости от его `permissions`.",
+        "description": "Возвращает активные базы знаний тенанта. Если ключ ограничен\nwhitelist'ом (`allowed_kb_ids`), список фильтруется по нему без\nошибки — базы вне whitelist'а просто не попадают в выдачу.\n\nЕдинственный эндпойнт `/api/v1/*`, у которого нет проверки\npermission — доступен любому валидному ключу вне зависимости от его\n`permissions`. Rate limit (60 запросов в минуту на ключ) действует только\nс заголовком `X-Employee-Id`.",
         "x-codeSamples": [
           {
             "lang": "curl",
@@ -164,13 +164,41 @@
               }
             }
           },
+          "400": {
+            "description": "`employee_id_required` — ключ `employee` без заголовка `X-Employee-Id`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "description": "`employee_not_found`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
           },
           "503": {
             "$ref": "#/components/responses/ServiceUnavailable"
           }
-        }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XEmployeeId"
+          }
+        ]
       },
       "post": {
         "summary": "Создать базу знаний",
@@ -754,6 +782,16 @@
                     "format": "binary",
                     "description": "Файл документа (PDF/DOCX/HTML/MD/TXT), макс. 50MB."
                   },
+                  "on_duplicate": {
+                    "type": "string",
+                    "enum": [
+                      "keep",
+                      "reject",
+                      "replace"
+                    ],
+                    "default": "keep",
+                    "description": "Что делать, если в базе уже есть документ с таким именем файла: `keep` — добавить рядом; `reject` — ответить 409 `duplicate_document` с описанием имеющегося; `replace` — заменить его (id сохраняется; прежняя версия перестаёт находиться сразу, новая появится в поиске после обработки; если прежний ещё обрабатывается — 409 `document_busy`). Из нескольких выбирается документ с тем же содержимым, иначе последний загруженный."
+                  },
                   "custom_metadata": {
                     "type": [
                       "object",
@@ -813,6 +851,24 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "description": "`duplicate_document` — документ с таким именем уже есть (при `on_duplicate=reject`); `document_busy` — прежний документ ещё обрабатывается (при `replace`)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "duplicate_document",
+                    "message": "Файл с таким именем уже есть в базе",
+                    "existing": {
+                      "id": "7a2e4bb1-9c3d-4a11-8f2e-1d9b7c5a6e10",
+                      "status": "processed",
+                      "identical": false
+                    }
+                  }
+                }
+              }
+            }
           },
           "413": {
             "$ref": "#/components/responses/PayloadTooLarge"
@@ -1487,7 +1543,7 @@
         "tags": [
           "API Keys"
         ],
-        "description": "Требует permission `admin`. Никогда не возвращает plaintext/hash.",
+        "description": "Требует permission `admin`. Никогда не возвращает plaintext/hash.\nКлюч, ограниченный списком баз, видит только ключи, все базы которых есть в его списке.",
         "responses": {
           "200": {
             "description": "OK",
@@ -1546,7 +1602,7 @@
         "tags": [
           "API Keys"
         ],
-        "description": "Требует permission `admin`. Итоговый набор `permissions` нового ключа —\nэто пересечение запрошенных прав с правами вызывающего ключа: выпустить\nключ с более широкими правами, чем у себя, нельзя (если пересечение\nпустое — ключ создаётся, но не может ничего вызывать; ошибки при этом\nне будет).",
+        "description": "Требует permission `admin`. Итоговый набор `permissions` нового ключа —\nэто пересечение запрошенных прав с правами вызывающего ключа: выпустить\nключ с более широкими правами, чем у себя, нельзя (если пересечение\nпустое — ключ создаётся, но не может ничего вызывать; ошибки при этом\nне будет).\n\nКлюч, ограниченный списком баз, выпускает ключи не шире себя: без\n`allowed_kb_ids` новый ключ получает его список, база вне списка — 403\n`insufficient_scope`.",
         "requestBody": {
           "required": true,
           "content": {
@@ -1561,6 +1617,18 @@
                     "type": "string",
                     "maxLength": 255,
                     "example": "Интеграция n8n"
+                  },
+                  "access_mode": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "employee",
+                      "full",
+                      null
+                    ],
+                    "description": "Обязателен для тенанта-портала Битрикс24 (иначе 422 access_mode_required), остальным не передаётся (422 validation_failed). Ключу employee доступно только право query. После выпуска не меняется."
                   },
                   "permissions": {
                     "type": "array",
@@ -1659,7 +1727,7 @@
             "$ref": "#/components/responses/ForbiddenPermission"
           },
           "422": {
-            "description": "Ошибка валидации, либо у тенанта уже 20 активных ключей (error.code=too_many_keys)",
+            "description": "Ошибка валидации, тенант-портал без access_mode (error.code=access_mode_required), либо у тенанта уже 20 активных ключей (error.code=too_many_keys)",
             "content": {
               "application/json": {
                 "schema": {
@@ -1690,7 +1758,7 @@
         "tags": [
           "API Keys"
         ],
-        "description": "Требует permission `admin`. Мягкий отзыв (`status=revoked`).\nСамо-отзыв последнего `admin`-ключа разрешён — тенант теряет\nself-service до выпуска нового ключа оператором.",
+        "description": "Требует permission `admin`. Мягкий отзыв (`status=revoked`).\nСамо-отзыв последнего `admin`-ключа разрешён — тенант теряет\nself-service до выпуска нового ключа оператором.\nКлюч, ограниченный списком баз, отзывает только ключи, все базы которых есть\nв его списке; остальные — 404.",
         "parameters": [
           {
             "name": "keyId",
@@ -1801,6 +1869,18 @@
                     "data": {
                       "type": "object",
                       "properties": {
+                        "access_incomplete": {
+                          "type": "boolean",
+                          "description": "Только `true` и только при поиске от имени сотрудника: права части найденных задач проверить не удалось, они в ответ не вошли. Иначе поля нет."
+                        },
+                        "weak_similarity": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "description": "Сходство (`similarity`), ниже которого фрагмент у модели поиска клиента скорее всего не по теме. `null` — модель не замерена. На выдачу не влияет: фильтр — `min_similarity`.",
+                          "example": 0.49
+                        },
                         "chunks": {
                           "type": "array",
                           "items": {
@@ -1851,6 +1931,16 @@
           "403": {
             "$ref": "#/components/responses/ForbiddenKbOrPermission"
           },
+          "404": {
+            "description": "`kb_not_found` — с `X-Employee-Id`: базы нет или она закрыта сотруднику.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "422": {
             "$ref": "#/components/responses/Unprocessable"
           },
@@ -1863,7 +1953,12 @@
           "503": {
             "$ref": "#/components/responses/EmbedderUnavailable"
           }
-        }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XEmployeeId"
+          }
+        ]
       }
     },
     "/search/probe": {
@@ -1914,6 +2009,10 @@
                     "data": {
                       "type": "object",
                       "properties": {
+                        "access_incomplete": {
+                          "type": "boolean",
+                          "description": "Только `true` и только при поиске от имени сотрудника: права части найденных задач проверить не удалось, они в ответ не вошли. Иначе поля нет."
+                        },
                         "found": {
                           "type": "boolean"
                         },
@@ -1953,6 +2052,16 @@
           "403": {
             "$ref": "#/components/responses/ForbiddenKbOrPermission"
           },
+          "404": {
+            "description": "`kb_not_found` — с `X-Employee-Id`: базы нет или она закрыта сотруднику.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "422": {
             "$ref": "#/components/responses/Unprocessable"
           },
@@ -1965,7 +2074,12 @@
           "503": {
             "$ref": "#/components/responses/EmbedderUnavailable"
           }
-        }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XEmployeeId"
+          }
+        ]
       }
     },
     "/search/objects": {
@@ -2030,6 +2144,10 @@
                     "data": {
                       "type": "object",
                       "properties": {
+                        "access_incomplete": {
+                          "type": "boolean",
+                          "description": "Только `true` и только при поиске от имени сотрудника: права части найденных задач проверить не удалось, они в ответ не вошли. Иначе поля нет."
+                        },
                         "objects": {
                           "type": "array",
                           "items": {
@@ -2137,7 +2255,12 @@
               }
             }
           }
-        }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XEmployeeId"
+          }
+        ]
       }
     },
     "/search/objects/answer": {
@@ -2311,7 +2434,12 @@
               }
             }
           }
-        }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XEmployeeId"
+          }
+        ]
       }
     },
     "/search/objects/answer-stream": {
@@ -2321,7 +2449,7 @@
         "tags": [
           "Search & LLM"
         ],
-        "description": "Требует permission `query`. Возвращает `text/event-stream`. Первое\nсобытие — `objects` (полный список найденных объектов с `metadata`,\nдоступен сразу, до начала генерации). Дальше — `model_info`\n(provider+model), серия `token` (куски AI-ответа со ссылками вида\n`[#SOURCE_ID]`), `done`. Если LLM-провайдер не настроен для тенанта —\n`no_key` + `done` (объекты отдаются всё равно). Если генерация\nвыключена в настройках — `generation_disabled` + `done`. Heartbeat\nмежду токенами — `ping`.\n\nPreflight-ошибки (`kb_not_found`, `kb_type_not_supported`, `not_found`,\n`forbidden_kb`, `insufficient_scope`, ошибки allowlist'а) приходят как\nобычный `4xx` JSON до открытия потока — так клиент узнаёт об ошибке,\nне начиная разбор `text/event-stream` тела. Это `POST`-эндпойнт с\nобязательным заголовком `Authorization`, поэтому браузерный\n`EventSource` не подходит — используйте `fetch` со стримингом (см.\nраздел «Потоковый ответ (SSE)» во введении).\n\nЕсли тенант работает на эмбеддере партнёра, ошибки эмбеддера отдаются кодами: 502 `embedder_auth_failed` / `embedder_address_forbidden` / `embedder_bad_response`, 503 `embedder_unavailable`.",
+        "description": "Требует permission `query`. Возвращает `text/event-stream`. Первое\nсобытие — `objects` (полный список найденных объектов с `metadata`,\nдоступен сразу, до начала генерации). При поиске от имени\nсотрудника в нём может быть `access_incomplete: true`: права части\nзадач проверить не удалось, они не вошли. Дальше — `model_info`\n(provider+model), серия `token` (куски AI-ответа со ссылками вида\n`[#SOURCE_ID]`), `done`. Если LLM-провайдер не настроен для тенанта —\n`no_key` + `done` (объекты отдаются всё равно). Если генерация\nвыключена в настройках — `generation_disabled` + `done`. Если ничего не\nнайдено — `no_results` + `done`, нейросеть не вызывается. Heartbeat\nмежду токенами — `ping`.\n\nPreflight-ошибки (`kb_not_found`, `kb_type_not_supported`, `not_found`,\n`forbidden_kb`, `insufficient_scope`, ошибки allowlist'а) приходят как\nобычный `4xx` JSON до открытия потока — так клиент узнаёт об ошибке,\nне начиная разбор `text/event-stream` тела. Это `POST`-эндпойнт с\nобязательным заголовком `Authorization`, поэтому браузерный\n`EventSource` не подходит — используйте `fetch` со стримингом (см.\nраздел «Потоковый ответ (SSE)» во введении).\n\nЕсли тенант работает на эмбеддере партнёра, ошибки эмбеддера отдаются кодами: 502 `embedder_auth_failed` / `embedder_address_forbidden` / `embedder_bad_response`, 503 `embedder_unavailable`.",
         "x-codeSamples": [
           {
             "lang": "curl",
@@ -2436,7 +2564,12 @@
               }
             }
           }
-        }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XEmployeeId"
+          }
+        ]
       }
     },
     "/llm/answer": {
@@ -2583,6 +2716,16 @@
           "403": {
             "$ref": "#/components/responses/ForbiddenKbOrPermission"
           },
+          "404": {
+            "description": "`kb_not_found` — с `X-Employee-Id`: базы нет или она закрыта сотруднику.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "409": {
             "description": "LLM-провайдер не настроен для тенанта",
             "content": {
@@ -2611,7 +2754,12 @@
           "503": {
             "$ref": "#/components/responses/EmbedderUnavailable"
           }
-        }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XEmployeeId"
+          }
+        ]
       }
     },
     "/llm/answer-stream": {
@@ -2621,7 +2769,7 @@
         "tags": [
           "Search & LLM"
         ],
-        "description": "Требует permission `query`. Возвращает `text/event-stream`. Каждое\nсобытие — строка `event: <тип>`, затем `data: <json>`, затем пустая\nстрока. Последовательность: `chunks_done` → серия `token` → `usage` →\n`done` (или `error`). Если LLM-провайдер не настроен — ответ\n`409 llm_not_configured` (JSON, не SSE) до открытия потока.\n\nЭто `POST`-эндпойнт с обязательным заголовком `Authorization`, поэтому\nбраузерный `EventSource` не подходит — используйте `fetch` со\nстримингом (см. раздел «Потоковый ответ (SSE)» во введении).\n\nЕсли тенант работает на эмбеддере партнёра, ошибки эмбеддера отдаются кодами: 502 `embedder_auth_failed` / `embedder_address_forbidden` / `embedder_bad_response`, 503 `embedder_unavailable`.",
+        "description": "Требует permission `query`. Возвращает `text/event-stream`. Каждое\nсобытие — строка `event: <тип>`, затем `data: <json>`, затем пустая\nстрока. Последовательность: `chunks_done` → серия `token` → `usage` →\n`done` (или `error`). При поиске от имени сотрудника в `chunks_done`\nможет быть `access_incomplete: true`: права части задач проверить не\nудалось, они не вошли. Если ничего не найдено, после `chunks_done` приходят\n`no_results` и `done`; если генерация выключена в настройках —\n`generation_disabled` и `done`. Нейросеть в обоих случаях не вызывается.\nЕсли LLM-провайдер не настроен — ответ\n`409 llm_not_configured` (JSON, не SSE) до открытия потока.\n\nЭто `POST`-эндпойнт с обязательным заголовком `Authorization`, поэтому\nбраузерный `EventSource` не подходит — используйте `fetch` со\nстримингом (см. раздел «Потоковый ответ (SSE)» во введении).\n\nЕсли тенант работает на эмбеддере партнёра, ошибки эмбеддера отдаются кодами: 502 `embedder_auth_failed` / `embedder_address_forbidden` / `embedder_bad_response`, 503 `embedder_unavailable`.",
         "x-codeSamples": [
           {
             "lang": "curl",
@@ -2719,6 +2867,16 @@
           "403": {
             "$ref": "#/components/responses/ForbiddenKbOrPermission"
           },
+          "404": {
+            "description": "`kb_not_found` — с `X-Employee-Id`: базы нет или она закрыта сотруднику.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "409": {
             "description": "LLM-провайдер не настроен для тенанта",
             "content": {
@@ -2760,7 +2918,12 @@
               }
             }
           }
-        }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XEmployeeId"
+          }
+        ]
       }
     },
     "/kb/{kbId}/chat/completions": {
@@ -2781,6 +2944,9 @@
               "format": "uuid"
             },
             "description": "ID базы знаний."
+          },
+          {
+            "$ref": "#/components/parameters/XEmployeeId"
           }
         ],
         "x-codeSamples": [
@@ -2907,6 +3073,16 @@
                       ]
                     }
                   }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`employee_id_required` — ключ `employee` без заголовка `X-Employee-Id`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }
@@ -5578,6 +5754,176 @@
         }
       }
     },
+    "/partner/bitrix-portals/{memberId}/apps": {
+      "get": {
+        "summary": "RAG-приложения портала Битрикс24",
+        "operationId": "listPartnerPortalApps",
+        "tags": [
+          "Partner"
+        ],
+        "description": "Требует права `clients.read` (и маркер `provision`); доступно только партнёру Itees. Какие RAG-приложения установлены на портале и под каким локальным ID: установка проверяется у Битрикс24 при каждом запросе. В списке все включённые приложения семейства (кроме основного), у которых есть сервис с тем же кодом у партнёра Itees, разрешённые ключу, в порядке заведения. Неизвестный портал — 200, все `not_installed`. Метод ничего не создаёт. Предел чтения — 30 запросов в минуту на ключ, на все порталы вместе; кроме того, все операции партнёрского API вместе — не больше 30 в минуту на ключ с одного IP-адреса. Спрашивайте при открытии экрана, а не по таймеру.",
+        "parameters": [
+          {
+            "name": "memberId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9]{1,64}$"
+            },
+            "example": "a1b2c3",
+            "description": "`member_id` портала."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "member_id": {
+                          "type": "string"
+                        },
+                        "apps": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "code",
+                              "name",
+                              "state",
+                              "app_id",
+                              "knowledge_bases"
+                            ],
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "state": {
+                                "type": "string",
+                                "enum": [
+                                  "installed",
+                                  "not_installed",
+                                  "suspended",
+                                  "unknown"
+                                ],
+                                "description": "`installed` — приложение работает на портале; `not_installed` — не установлено, удалено, Б24 отверг его токен или установка не завершена (предложить установить, повторная установка сохраняет базы); `suspended` — пространство или клиент приостановлены, ключи получают 403; `unknown` — портал или сервер авторизации не ответил, вернул ошибку или ответ без `ID`, либо приложение не опрошено: на опрос портала отведено 5 секунд (повторить позже)."
+                              },
+                              "app_id": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "description": "Локальный ID приложения на портале; заполнен только у `installed`."
+                              },
+                              "knowledge_bases": {
+                                "type": "array",
+                                "description": "Базы приложения; только активные, заполняется у `installed` и `unknown`.",
+                                "items": {
+                                  "type": "object",
+                                  "required": [
+                                    "id",
+                                    "name",
+                                    "state"
+                                  ],
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "format": "uuid"
+                                    },
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "state": {
+                                      "type": "string",
+                                      "enum": [
+                                        "no_embedder_key",
+                                        "unavailable",
+                                        "ready",
+                                        "indexing",
+                                        "empty"
+                                      ],
+                                      "description": "Проверяется по порядку, берётся первое подошедшее. `no_embedder_key` — модели нужен ключ VibeCode, а он не задан (поиск ответит 409 `embedder_key_missing`); `unavailable` — модель пространства не определяется по другой причине, нужен оператор; `ready` — есть хотя бы один документ или пара «вопрос — ответ» в статусе `processed` или проиндексированная запись `api/v1` (поиск вернёт найденное, но обработано может быть не всё); `indexing` — готовых нет, но есть в обработке (в том числе запись `api/v1` в очереди) либо первый обход Диска или задач ещё не закончен; `empty` — остальное, в том числе когда все документы с ошибкой."
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "data": {
+                    "member_id": "a1b2c3",
+                    "apps": [
+                      {
+                        "code": "ragtasks",
+                        "name": "RAG Tasks — поиск по задачам",
+                        "state": "installed",
+                        "app_id": 92,
+                        "knowledge_bases": [
+                          {
+                            "id": "0b9f1c3e-4a52-4a7e-9d0c-6a1e2f3b4c5d",
+                            "name": "База знаний задач",
+                            "state": "ready"
+                          }
+                        ]
+                      },
+                      {
+                        "code": "ragdisk",
+                        "name": "RAG Disk — база знаний из Диска",
+                        "state": "not_installed",
+                        "app_id": null,
+                        "knowledge_bases": []
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenPartnerScope"
+          },
+          "404": {
+            "description": "Ключ другого партнёра или неверный формат `memberId`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "not_found",
+                    "message": "Портал не найден"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        }
+      }
+    },
     "/partner/keys": {
       "get": {
         "summary": "Ключи партнёра",
@@ -6558,7 +6904,7 @@
             "type": "number",
             "minimum": 0,
             "maximum": 1,
-            "description": "Порог по косинусному сходству (поле similarity, 0…1), а не по score. search/chunks: фильтр результатов (default 0 — без фильтра); search/probe: порог наличия (default зависит от модели поиска: 0.49 / 0.51 / 0.55 для моделей платформы, 0.7 для прочих; фактически применённый возвращается в `threshold_used`).",
+            "description": "Порог по косинусному сходству (поле similarity, 0…1), а не по score. search/chunks: фильтр результатов (default 0 — без фильтра); search/probe: порог наличия (default зависит от модели поиска: 0.49 / 0.51 / 0.55 для моделей платформы, 0.52 для Bitrix Embeddings, 0.7 для прочих; фактически применённый возвращается в `threshold_used`).",
             "example": 0.35
           }
         }
@@ -6808,13 +7154,18 @@
         "type": "object",
         "description": "Тело ответа `/llm/answer`. Поле `state` сигнализирует особые ситуации\nбез HTTP-ошибки.",
         "properties": {
+          "access_incomplete": {
+            "type": "boolean",
+            "description": "Только `true` и только при поиске от имени сотрудника: права части найденных задач проверить не удалось, они в ответ не вошли. Иначе поля нет."
+          },
           "state": {
             "type": "string",
             "enum": [
               "ok",
-              "generation_disabled"
+              "generation_disabled",
+              "no_results"
             ],
-            "description": "`ok` — AI-резюме сгенерировано; `generation_disabled` — генерация\nвыключена в настройках тенанта (фрагменты возвращаются, но\n`answer = \"\"`).",
+            "description": "`ok` — AI-резюме сгенерировано; `generation_disabled` — генерация\nвыключена в настройках тенанта (фрагменты возвращаются, но\n`answer = \"\"`); `no_results` — ничего не найдено или нейросеть вернула\nпустой ответ.",
             "example": "ok"
           },
           "answer": {
@@ -6840,11 +7191,16 @@
         "type": "object",
         "description": "Тело ответа `/search/objects/answer`. Поле `state` сигнализирует\nособые ситуации без HTTP-ошибки.",
         "properties": {
+          "access_incomplete": {
+            "type": "boolean",
+            "description": "Только `true` и только при поиске от имени сотрудника: права части найденных задач проверить не удалось, они в ответ не вошли. Иначе поля нет."
+          },
           "state": {
             "type": "string",
             "enum": [
               "ok",
-              "generation_disabled"
+              "generation_disabled",
+              "no_results"
             ],
             "example": "ok"
           },
@@ -7040,17 +7396,17 @@
           },
           "documents_count": {
             "type": "integer",
-            "description": "Число документов базы во всех статусах (равно `meta.total` списка документов). Только в `GET /knowledge-bases`.",
+            "description": "Число документов базы во всех статусах (равно `meta.total` списка документов). Только в `GET /knowledge-bases`. С `X-Employee-Id` у баз задач поля нет.",
             "example": 4
           },
           "processed_count": {
             "type": "integer",
-            "description": "Документов в статусе `processed`. Только в `GET /knowledge-bases`.",
+            "description": "Документов в статусе `processed`. Только в `GET /knowledge-bases`. С `X-Employee-Id` у баз задач поля нет.",
             "example": 2
           },
           "failed_count": {
             "type": "integer",
-            "description": "Документов в статусе `failed`. Только в `GET /knowledge-bases`.",
+            "description": "Документов в статусе `failed`. Только в `GET /knowledge-bases`. С `X-Employee-Id` у баз задач поля нет.",
             "example": 1
           },
           "updated_at": {
@@ -7350,6 +7706,14 @@
               "3f1c9e02-df34-4b8a-8c39-6f1b6a0f2b41"
             ]
           },
+          "access_mode": {
+            "type": "string",
+            "enum": [
+              "full",
+              "employee"
+            ],
+            "example": "full"
+          },
           "status": {
             "type": "string",
             "enum": [
@@ -7502,7 +7866,7 @@
               },
               "source_link": {
                 "type": "string",
-                "description": "Когда у KB включена политика ссылок `public_url`, либо ссылка самого фрагмента (`source_type` ∈ {`document`, `entry`}): адрес, заданный автором содержимого, — недоверенный; показывать только как ссылку (http/https). Ссылки режима `internal_download` здесь не отдаются."
+                "description": "Ссылка самого фрагмента (`source_type` ∈ {`document`, `entry`}): адрес, заданный автором содержимого, — недоверенный; показывать только как ссылку (http/https). Ссылки на файлы Диска и задачи Битрикс24 здесь не отдаются."
               }
             }
           }
@@ -7897,7 +8261,7 @@
         }
       },
       "ForbiddenKbOrPermission": {
-        "description": "Доступ запрещён по одной из двух причин: у ключа нет прав `query`,\nлибо ключ ограничен списком баз знаний (`allowed_kb_ids`) и\nзапрошенная `kb_id` в него не входит.",
+        "description": "Доступ запрещён по одной из двух причин: у ключа нет прав `query`,\nлибо ключ ограничен списком баз знаний (`allowed_kb_ids`) и\nзапрошенная `kb_id` в него не входит.\n\nС `X-Employee-Id` также: `employee_not_found`, `disk_employee_unsupported`.",
         "content": {
           "application/json": {
             "schema": {
@@ -7927,7 +8291,7 @@
         }
       },
       "ForbiddenPermission": {
-        "description": "У ключа недостаточно прав для операции. Сообщение содержит\nконкретный недостающий permission (`query` / `write` / `admin` / `kb_delete`) —\nкакой именно требуется, указано в описании эндпойнта. Для удаления базы\nзнаний сообщение перечисляет оба допустимых права через `|` (`admin|kb_delete`).",
+        "description": "У ключа недостаточно прав для операции. Сообщение содержит\nконкретный недостающий permission (`query` / `write` / `admin` / `kb_delete`) —\nкакой именно требуется, указано в описании эндпойнта. Для удаления базы\nзнаний сообщение перечисляет оба допустимых права через `|` (`admin|kb_delete`).\n\nКлючу `employee` вне поиска, ответа и списка баз — `employee_key_forbidden`.",
         "content": {
           "application/json": {
             "schema": {
@@ -8142,6 +8506,19 @@
             }
           }
         }
+      }
+    },
+    "parameters": {
+      "XEmployeeId": {
+        "name": "X-Employee-Id",
+        "in": "header",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "example": "42",
+        "description": "ID сотрудника портала Битрикс24, с правами которого искать. Только для ключей портала: ключу `employee` обязателен, с ключом `full` сужает поиск до прав сотрудника, у остальных клиентов не действует. ID берите из проверенного источника, а не из текста пользователя."
       }
     }
   }
