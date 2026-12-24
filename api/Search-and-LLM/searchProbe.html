@@ -1,0 +1,2369 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <base href="../../" />
+        <title>Проверка наличия релевантного контента (без выдачи фрагментов) | AIConsult API</title>
+        
+        
+        <meta name="generator" content="Diplodoc Platform v5.73.3">
+        <meta http-equiv="Content-Security-Policy" content="worker-src 'self';">
+        <style type="text/css">html, body {min-height:100vh; height:100vh;}</style>
+        
+        
+        <link type="text/css" rel="stylesheet" href="_bundle/vendor-bbc583f0c65c90da.css"/>
+        <link type="text/css" rel="stylesheet" href="_bundle/app-ef1b8ff070394106.css"/>
+    </head>
+    <body class="g-root g-root_theme_light">
+        <div id="root"><div class="App"><div class="g-root g-root_theme_light pc-page-constructor"><div class="pc-page-constructor__wrapper"><div class="pc-layout"><main class="pc-layout__content"><div class="pc-Grid"><div class="container-fluid "><div class="row pc-constructor-row"><div class="col"><div class="col col-reset pc-block-base pc-block-base_reset-paddings pc-block-base_indentTop_0 pc-block-base_indentBottom_0 pc-constructor-block pc-constructor-block_type_page"><div class="Layout"><div class="Layout__body"><div class="Layout__content"><div class="dc-doc-layout dc-doc-page"><div class="dc-doc-layout__mobile-only"></div><div class="dc-doc-layout__left"><div class="dc-doc-layout__toc"><nav id=":Rquh:" class="dc-toc"><div class="dc-toc__top" id=":R5aquh:"><a href="index.html" class="dc-toc__top-header dc-toc__top-header_link" data-router-shallow="true"><span>AIConsult API</span></a></div><div class="dc-toc__content"><ul class="dc-toc__list" aria-labelledby=":R5aquh:"><li id="ec7e4115-df0a-4f03-898b-498cab5ac123" class="dc-toc__list-item dc-toc__list-item_main"><a href="index.html" target="_self" class="dc-toc-item__link" data-router-shallow="true"><div class="dc-toc-item__text dc-toc-item__text_clicable dc-toc-item__text-block"><span>Обзор<!-- --> </span></div></a></li><li id="4e047ccc-e735-48a7-af18-4804f636f462" class="dc-toc__list-item dc-toc__list-item_main"><button class="dc-toc-item__text dc-toc-item__text_clicable dc-toc-item__text-block" aria-expanded="false" aria-label="Выпадающий список Руководство"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" class="dc-toggle-arrow dc-toggle-arrow_type_horizontal dc-toggle-arrow_thin dc-toc-item__icon"><path fill="currentColor" fill-rule="evenodd" d="M5.47 13.03a.75.75 0 0 1 0-1.06L9.44 8 5.47 4.03a.75.75 0 0 1 1.06-1.06l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0" clip-rule="evenodd"></path></svg><span>Руководство<!-- --> </span></button></li><li id="84929fc8-bbe4-408a-ac54-ca65d3c9a469" class="dc-toc__list-item dc-toc__list-item_main dc-toc__list-item_opened"><button class="dc-toc-item__text dc-toc-item__text_clicable dc-toc-item__text-block" aria-expanded="true" aria-label="Выпадающий список Справочник методов"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" class="dc-toggle-arrow dc-toggle-arrow_type_horizontal dc-toggle-arrow_open dc-toggle-arrow_thin dc-toc-item__icon"><path fill="currentColor" fill-rule="evenodd" d="M5.47 13.03a.75.75 0 0 1 0-1.06L9.44 8 5.47 4.03a.75.75 0 0 1 1.06-1.06l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0" clip-rule="evenodd"></path></svg><span>Справочник методов<!-- --> </span></button><ul class="dc-toc__list" aria-labelledby=":R5aquh:"><li id="17e6864d-6d54-4db8-a469-bd40dbea5528" class="dc-toc__list-item"><a href="api/index.html" target="_self" class="dc-toc-item__link" data-router-shallow="true"><div class="dc-toc-item__text dc-toc-item__text_clicable dc-toc-item__text-block"><span>Overview<!-- --> </span></div></a></li><li id="6d2f8227-a610-48c4-9be0-01b8fe798283" class="dc-toc__list-item"><button class="dc-toc-item__text dc-toc-item__text_clicable dc-toc-item__text-block" aria-expanded="false" aria-label="Выпадающий список Knowledge Bases"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" class="dc-toggle-arrow dc-toggle-arrow_type_horizontal dc-toggle-arrow_thin dc-toc-item__icon"><path fill="currentColor" fill-rule="evenodd" d="M5.47 13.03a.75.75 0 0 1 0-1.06L9.44 8 5.47 4.03a.75.75 0 0 1 1.06-1.06l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0" clip-rule="evenodd"></path></svg><span>Knowledge Bases<!-- --> </span></button></li><li id="7e408ccf-7bcf-4c9e-9732-ea9ff1273f8c" class="dc-toc__list-item"><button class="dc-toc-item__text dc-toc-item__text_clicable dc-toc-item__text-block" aria-expanded="false" aria-label="Выпадающий список Documents"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" class="dc-toggle-arrow dc-toggle-arrow_type_horizontal dc-toggle-arrow_thin dc-toc-item__icon"><path fill="currentColor" fill-rule="evenodd" d="M5.47 13.03a.75.75 0 0 1 0-1.06L9.44 8 5.47 4.03a.75.75 0 0 1 1.06-1.06l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0" clip-rule="evenodd"></path></svg><span>Documents<!-- --> </span></button></li><li id="1feb7f0f-38b6-4553-beb1-a9ed6544b26e" class="dc-toc__list-item"><button class="dc-toc-item__text dc-toc-item__text_clicable dc-toc-item__text-block" aria-expanded="false" aria-label="Выпадающий список Q&amp;A Pairs"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" class="dc-toggle-arrow dc-toggle-arrow_type_horizontal dc-toggle-arrow_thin dc-toc-item__icon"><path fill="currentColor" fill-rule="evenodd" d="M5.47 13.03a.75.75 0 0 1 0-1.06L9.44 8 5.47 4.03a.75.75 0 0 1 1.06-1.06l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0" clip-rule="evenodd"></path></svg><span>Q&amp;A Pairs<!-- --> </span></button></li><li id="fd1a5534-58bb-4600-bc3a-dbc9ab37aee6" class="dc-toc__list-item"><button class="dc-toc-item__text dc-toc-item__text_clicable dc-toc-item__text-block" aria-expanded="false" aria-label="Выпадающий список Entries"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" class="dc-toggle-arrow dc-toggle-arrow_type_horizontal dc-toggle-arrow_thin dc-toc-item__icon"><path fill="currentColor" fill-rule="evenodd" d="M5.47 13.03a.75.75 0 0 1 0-1.06L9.44 8 5.47 4.03a.75.75 0 0 1 1.06-1.06l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0" clip-rule="evenodd"></path></svg><span>Entries<!-- --> </span></button></li><li id="55560a99-94ee-4d5a-97f5-58d163469cba" class="dc-toc__list-item dc-toc__list-item_opened"><button class="dc-toc-item__text dc-toc-item__text_clicable dc-toc-item__text-block" aria-expanded="true" aria-label="Выпадающий список Search &amp; LLM"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" class="dc-toggle-arrow dc-toggle-arrow_type_horizontal dc-toggle-arrow_open dc-toggle-arrow_thin dc-toc-item__icon"><path fill="currentColor" fill-rule="evenodd" d="M5.47 13.03a.75.75 0 0 1 0-1.06L9.44 8 5.47 4.03a.75.75 0 0 1 1.06-1.06l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0" clip-rule="evenodd"></path></svg><span>Search &amp; LLM<!-- --> </span></button><ul class="dc-toc__list" aria-labelledby=":R5aquh:"><li id="39206eba-943a-4d2e-ac7c-13ce098951a4" class="dc-toc__list-item"><a href="api/Search-and-LLM/index.html" target="_self" class="dc-toc-item__link" data-router-shallow="true"><div class="dc-toc-item__text dc-toc-item__text_clicable dc-toc-item__text-block"><span>Overview<!-- --> </span></div></a></li><li id="e803010f-ae91-4de5-9bfc-72e0898b4ed3" class="dc-toc__list-item"><a href="api/Search-and-LLM/searchChunks.html" target="_self" class="dc-toc-item__link" data-router-shallow="true"><div class="dc-toc-item__text dc-toc-item__text_clicable dc-toc-item__text-block"><span>Поиск релевантных фрагментов в базе знаний<!-- --> </span></div></a></li><li id="e9c4f4c3-2244-4a0a-8e48-6c1ae6414104" class="dc-toc__list-item dc-toc__list-item_active"><a href="api/Search-and-LLM/searchProbe.html" target="_self" class="dc-toc-item__link" aria-current="true" data-router-shallow="true"><div class="dc-toc-item__text dc-toc-item__text_clicable dc-toc-item__text_active dc-toc-item__text-block"><span>Проверка наличия релевантного контента (без выдачи фрагментов)<!-- --> </span></div></a></li><li id="ecdfb8ff-d07d-40fd-9bf3-2c7884f4426b" class="dc-toc__list-item"><a href="api/Search-and-LLM/searchObjects.html" target="_self" class="dc-toc-item__link" data-router-shallow="true"><div class="dc-toc-item__text dc-toc-item__text_clicable dc-toc-item__text-block"><span>Объектный поиск (задачи / Smart Process) с фильтрами<!-- --> </span></div></a></li><li id="e036560c-2ee8-474d-bc7b-9d9ea0ae53cc" class="dc-toc__list-item"><a href="api/Search-and-LLM/searchObjectsAnswer.html" target="_self" class="dc-toc-item__link" data-router-shallow="true"><div class="dc-toc-item__text dc-toc-item__text_clicable dc-toc-item__text-block"><span>Объектный поиск + AI-резюме (один JSON-ответ)<!-- --> </span></div></a></li><li id="8b7a3393-76a2-4862-b464-c92ddc9a033a" class="dc-toc__list-item"><a href="api/Search-and-LLM/searchObjectsAnswerStream.html" target="_self" class="dc-toc-item__link" data-router-shallow="true"><div class="dc-toc-item__text dc-toc-item__text_clicable dc-toc-item__text-block"><span>Объектный поиск + AI-резюме (потоковый, SSE)<!-- --> </span></div></a></li><li id="f06088bf-2a6b-4977-bba5-5085f68d09c1" class="dc-toc__list-item"><a href="api/Search-and-LLM/llmAnswer.html" target="_self" class="dc-toc-item__link" data-router-shallow="true"><div class="dc-toc-item__text dc-toc-item__text_clicable dc-toc-item__text-block"><span>Сгенерировать ответ по базе знаний (один JSON-ответ)<!-- --> </span></div></a></li><li id="3e523bdd-977c-4828-8c34-d14ef4dd4ee7" class="dc-toc__list-item"><a href="api/Search-and-LLM/llmAnswerStream.html" target="_self" class="dc-toc-item__link" data-router-shallow="true"><div class="dc-toc-item__text dc-toc-item__text_clicable dc-toc-item__text-block"><span>Сгенерировать ответ по базе знаний (потоковый, SSE)<!-- --> </span></div></a></li><li id="fd2a3588-2be3-4754-afd3-ffb772cf5499" class="dc-toc__list-item"><a href="api/Search-and-LLM/chatCompletions.html" target="_self" class="dc-toc-item__link" data-router-shallow="true"><div class="dc-toc-item__text dc-toc-item__text_clicable dc-toc-item__text-block"><span>OpenAI-совместимый Chat Completions поверх RAG<!-- --> </span></div></a></li><li id="e758be62-e12f-462b-96a7-9241122b93f2" class="dc-toc__list-item"><a href="api/Search-and-LLM/generateCompletions.html" target="_self" class="dc-toc-item__link" data-router-shallow="true"><div class="dc-toc-item__text dc-toc-item__text_clicable dc-toc-item__text-block"><span>OpenAI-совместимая генерация без базы знаний<!-- --> </span></div></a></li></ul></li><li id="54f9093a-ed8e-455f-b106-6cfdf4c66727" class="dc-toc__list-item"><button class="dc-toc-item__text dc-toc-item__text_clicable dc-toc-item__text-block" aria-expanded="false" aria-label="Выпадающий список Tenant Meta"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" class="dc-toggle-arrow dc-toggle-arrow_type_horizontal dc-toggle-arrow_thin dc-toc-item__icon"><path fill="currentColor" fill-rule="evenodd" d="M5.47 13.03a.75.75 0 0 1 0-1.06L9.44 8 5.47 4.03a.75.75 0 0 1 1.06-1.06l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0" clip-rule="evenodd"></path></svg><span>Tenant Meta<!-- --> </span></button></li><li id="f26d6d37-dc37-4aac-98d1-ba789aec4ee0" class="dc-toc__list-item"><button class="dc-toc-item__text dc-toc-item__text_clicable dc-toc-item__text-block" aria-expanded="false" aria-label="Выпадающий список API Keys"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" class="dc-toggle-arrow dc-toggle-arrow_type_horizontal dc-toggle-arrow_thin dc-toc-item__icon"><path fill="currentColor" fill-rule="evenodd" d="M5.47 13.03a.75.75 0 0 1 0-1.06L9.44 8 5.47 4.03a.75.75 0 0 1 1.06-1.06l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0" clip-rule="evenodd"></path></svg><span>API Keys<!-- --> </span></button></li><li id="9516878d-29ae-4115-94c4-9ec9eb7dd7dc" class="dc-toc__list-item"><button class="dc-toc-item__text dc-toc-item__text_clicable dc-toc-item__text-block" aria-expanded="false" aria-label="Выпадающий список Partner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" class="dc-toggle-arrow dc-toggle-arrow_type_horizontal dc-toggle-arrow_thin dc-toc-item__icon"><path fill="currentColor" fill-rule="evenodd" d="M5.47 13.03a.75.75 0 0 1 0-1.06L9.44 8 5.47 4.03a.75.75 0 0 1 1.06-1.06l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0" clip-rule="evenodd"></path></svg><span>Partner<!-- --> </span></button></li><li id="5640f122-5fce-48b0-8197-c42576f1aa30" class="dc-toc__list-item"><button class="dc-toc-item__text dc-toc-item__text_clicable dc-toc-item__text-block" aria-expanded="false" aria-label="Выпадающий список System"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" class="dc-toggle-arrow dc-toggle-arrow_type_horizontal dc-toggle-arrow_thin dc-toc-item__icon"><path fill="currentColor" fill-rule="evenodd" d="M5.47 13.03a.75.75 0 0 1 0-1.06L9.44 8 5.47 4.03a.75.75 0 0 1 1.06-1.06l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0" clip-rule="evenodd"></path></svg><span>System<!-- --> </span></button></li></ul></li></ul></div><div class="dc-toc__bottom"></div></nav></div></div><div class="dc-doc-layout__right"><div class="dc-doc-page__aside"><div class="dc-subnavigation__wrapper"><div class="dc-subnavigation dc-subnavigation_visible"><div class="dc-sidebar-navigation"><button class="g-button g-button_view_flat g-button_size_l g-button_pin_round-round dc-sidebar-navigation__button" tabindex="0" type="button"><span class="g-button__icon"><span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M1.25 3.25A.75.75 0 0 1 2 2.5h12A.75.75 0 0 1 14 4H2a.75.75 0 0 1-.75-.75m0 4.75A.75.75 0 0 1 2 7.25h12a.75.75 0 0 1 0 1.5H2A.75.75 0 0 1 1.25 8M2 12a.75.75 0 0 0 0 1.5h12a.75.75 0 0 0 0-1.5z" clip-rule="evenodd"></path></svg></span></span></button></div><button class="dc-subnavigation__mini-toc-button" type="button"><div class="dc-subnavigation__icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M4.5 3h7A1.5 1.5 0 0 1 13 4.5v7a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 11.5v-7A1.5 1.5 0 0 1 4.5 3m-3 1.5a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-7a3 3 0 0 1-3-3zm4.75.75a1 1 0 1 1-2 0 1 1 0 0 1 2 0m1 0A.75.75 0 0 1 8 4.5h2.75a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75M5.25 9a1 1 0 1 0 0-2 1 1 0 0 0 0 2m1 1.75a1 1 0 1 1-2 0 1 1 0 0 1 2 0M8 7.25a.75.75 0 0 0 0 1.5h2.75a.75.75 0 0 0 0-1.5zm-.75 3.5A.75.75 0 0 1 8 10h2.75a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75" clip-rule="evenodd"></path></svg></div><span class="dc-subnavigation__title"></span><div class="dc-subnavigation__arrow"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M2.97 5.47a.75.75 0 0 1 1.06 0L8 9.44l3.97-3.97a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg></div></button><button class="g-button g-button_view_flat g-button_size_xl g-button_pin_round-round dc-share-button dc-subnavigation__share-button" aria-label="Поделиться" tabindex="0" type="button"><span class="g-button__icon"><span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M9 9v2.665a.335.335 0 0 0 .55.257l4.72-3.934a.635.635 0 0 0 0-.976L9.55 3.078a.335.335 0 0 0-.55.257V6H7.5c-1.584 0-3.182.571-4.241 1.692-.9.951-1.549 2.446-1.31 4.723.65-1.026 1.365-1.837 2.201-2.413C5.198 9.279 6.323 9 7.5 9zm-3 1.731c-1.162.396-2.165 1.337-3.151 3.106-.223.4-.64.663-1.098.663-.552 0-1.04-.376-1.143-.917C-.598 7.237 3.678 4.5 7.499 4.5V3.335a1.835 1.835 0 0 1 3.01-1.41l4.722 3.935a2.135 2.135 0 0 1 0 3.28l-4.721 3.935a1.835 1.835 0 0 1-3.01-1.41V10.5c-.533 0-1.03.07-1.5.231" clip-rule="evenodd"></path></svg></span></span></button></div><div class="dc-subnavigation__mini-toc"><nav class="dc-mini-toc" aria-label="Навигация по статье"><h2 class="dc-mini-toc__title">В этой статье<!-- -->:</h2><ul class="dc-mini-toc__sections" aria-label="Содержание текущей статьи"><li data-hash="api/Search-and-LLM/searchProbe.html#request" class="dc-mini-toc__section"><a href="api/Search-and-LLM/searchProbe.html#request" class="dc-mini-toc__section-link" data-router-shallow="true">Request</a></li><li data-hash="api/Search-and-LLM/searchProbe.html#headers" class="dc-mini-toc__section dc-mini-toc__section_child"><a href="api/Search-and-LLM/searchProbe.html#headers" class="dc-mini-toc__section-link" data-router-shallow="true">Headers</a></li><li data-hash="api/Search-and-LLM/searchProbe.html#body" class="dc-mini-toc__section dc-mini-toc__section_child"><a href="api/Search-and-LLM/searchProbe.html#body" class="dc-mini-toc__section-link" data-router-shallow="true">Body</a></li><li data-hash="api/Search-and-LLM/searchProbe.html#responses" class="dc-mini-toc__section"><a href="api/Search-and-LLM/searchProbe.html#responses" class="dc-mini-toc__section-link" data-router-shallow="true">Responses</a></li><li data-hash="api/Search-and-LLM/searchProbe.html#200-ok" class="dc-mini-toc__section"><a href="api/Search-and-LLM/searchProbe.html#200-ok" class="dc-mini-toc__section-link" data-router-shallow="true">200 OK</a></li><li data-hash="api/Search-and-LLM/searchProbe.html#body1" class="dc-mini-toc__section dc-mini-toc__section_child"><a href="api/Search-and-LLM/searchProbe.html#body1" class="dc-mini-toc__section-link" data-router-shallow="true">Body</a></li><li data-hash="api/Search-and-LLM/searchProbe.html#400-bad-request" class="dc-mini-toc__section"><a href="api/Search-and-LLM/searchProbe.html#400-bad-request" class="dc-mini-toc__section-link" data-router-shallow="true">400 Bad Request</a></li><li data-hash="api/Search-and-LLM/searchProbe.html#body2" class="dc-mini-toc__section dc-mini-toc__section_child"><a href="api/Search-and-LLM/searchProbe.html#body2" class="dc-mini-toc__section-link" data-router-shallow="true">Body</a></li><li data-hash="api/Search-and-LLM/searchProbe.html#401-unauthorized" class="dc-mini-toc__section"><a href="api/Search-and-LLM/searchProbe.html#401-unauthorized" class="dc-mini-toc__section-link" data-router-shallow="true">401 Unauthorized</a></li><li data-hash="api/Search-and-LLM/searchProbe.html#body3" class="dc-mini-toc__section dc-mini-toc__section_child"><a href="api/Search-and-LLM/searchProbe.html#body3" class="dc-mini-toc__section-link" data-router-shallow="true">Body</a></li><li data-hash="api/Search-and-LLM/searchProbe.html#402-payment-required" class="dc-mini-toc__section"><a href="api/Search-and-LLM/searchProbe.html#402-payment-required" class="dc-mini-toc__section-link" data-router-shallow="true">402 Payment Required</a></li><li data-hash="api/Search-and-LLM/searchProbe.html#body4" class="dc-mini-toc__section dc-mini-toc__section_child"><a href="api/Search-and-LLM/searchProbe.html#body4" class="dc-mini-toc__section-link" data-router-shallow="true">Body</a></li><li data-hash="api/Search-and-LLM/searchProbe.html#403-forbidden" class="dc-mini-toc__section"><a href="api/Search-and-LLM/searchProbe.html#403-forbidden" class="dc-mini-toc__section-link" data-router-shallow="true">403 Forbidden</a></li><li data-hash="api/Search-and-LLM/searchProbe.html#body5" class="dc-mini-toc__section dc-mini-toc__section_child"><a href="api/Search-and-LLM/searchProbe.html#body5" class="dc-mini-toc__section-link" data-router-shallow="true">Body</a></li><li data-hash="api/Search-and-LLM/searchProbe.html#404-not-found" class="dc-mini-toc__section"><a href="api/Search-and-LLM/searchProbe.html#404-not-found" class="dc-mini-toc__section-link" data-router-shallow="true">404 Not Found</a></li><li data-hash="api/Search-and-LLM/searchProbe.html#body6" class="dc-mini-toc__section dc-mini-toc__section_child"><a href="api/Search-and-LLM/searchProbe.html#body6" class="dc-mini-toc__section-link" data-router-shallow="true">Body</a></li><li data-hash="api/Search-and-LLM/searchProbe.html#422-unprocessable-entity" class="dc-mini-toc__section"><a href="api/Search-and-LLM/searchProbe.html#422-unprocessable-entity" class="dc-mini-toc__section-link" data-router-shallow="true">422 Unprocessable Entity</a></li><li data-hash="api/Search-and-LLM/searchProbe.html#body7" class="dc-mini-toc__section dc-mini-toc__section_child"><a href="api/Search-and-LLM/searchProbe.html#body7" class="dc-mini-toc__section-link" data-router-shallow="true">Body</a></li><li data-hash="api/Search-and-LLM/searchProbe.html#429-too-many-requests" class="dc-mini-toc__section"><a href="api/Search-and-LLM/searchProbe.html#429-too-many-requests" class="dc-mini-toc__section-link" data-router-shallow="true">429 Too Many Requests</a></li><li data-hash="api/Search-and-LLM/searchProbe.html#body8" class="dc-mini-toc__section dc-mini-toc__section_child"><a href="api/Search-and-LLM/searchProbe.html#body8" class="dc-mini-toc__section-link" data-router-shallow="true">Body</a></li><li data-hash="api/Search-and-LLM/searchProbe.html#502-bad-gateway" class="dc-mini-toc__section"><a href="api/Search-and-LLM/searchProbe.html#502-bad-gateway" class="dc-mini-toc__section-link" data-router-shallow="true">502 Bad Gateway</a></li><li data-hash="api/Search-and-LLM/searchProbe.html#body9" class="dc-mini-toc__section dc-mini-toc__section_child"><a href="api/Search-and-LLM/searchProbe.html#body9" class="dc-mini-toc__section-link" data-router-shallow="true">Body</a></li><li data-hash="api/Search-and-LLM/searchProbe.html#503-service-unavailable" class="dc-mini-toc__section"><a href="api/Search-and-LLM/searchProbe.html#503-service-unavailable" class="dc-mini-toc__section-link" data-router-shallow="true">503 Service Unavailable</a></li><li data-hash="api/Search-and-LLM/searchProbe.html#body10" class="dc-mini-toc__section dc-mini-toc__section_child"><a href="api/Search-and-LLM/searchProbe.html#body10" class="dc-mini-toc__section-link" data-router-shallow="true">Body</a></li></ul><div class="dc-mini-toc__bottom"></div></nav></div></div></div></div><div class="dc-doc-layout__center"><div class="dc-doc-page__controls"><div class="dc-controls"><button class="g-button g-button_view_flat-secondary g-button_size_m g-button_pin_round-round dc-control dc-controls__control" aria-label="Режим чтения" tabindex="0" type="button"><span class="g-button__icon"><span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M4.5 3A1.5 1.5 0 0 0 3 4.5v1.75a.75.75 0 0 1-1.5 0V4.5a3 3 0 0 1 3-3h1.75a.75.75 0 0 1 0 1.5zM9 2.25a.75.75 0 0 1 .75-.75h1.75a3 3 0 0 1 3 3v1.75a.75.75 0 0 1-1.5 0V4.5A1.5 1.5 0 0 0 11.5 3H9.75A.75.75 0 0 1 9 2.25M2.25 9a.75.75 0 0 1 .75.75v1.75A1.5 1.5 0 0 0 4.5 13h1.75a.75.75 0 0 1 0 1.5H4.5a3 3 0 0 1-3-3V9.75A.75.75 0 0 1 2.25 9m11.5 0a.75.75 0 0 1 .75.75v1.75a3 3 0 0 1-3 3H9.75a.75.75 0 0 1 0-1.5h1.75a1.5 1.5 0 0 0 1.5-1.5V9.75a.75.75 0 0 1 .75-.75" clip-rule="evenodd"></path></svg></span></span></button><button class="g-button g-button_view_flat-secondary g-button_size_m g-button_pin_round-round dc-control dc-controls__control" aria-label="Настройки" tabindex="0" type="button"><span class="g-button__icon"><span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M7.199 2H8.8a.2.2 0 0 1 .2.2c0 1.808 1.958 2.939 3.524 2.034a.2.2 0 0 1 .271.073l.802 1.388a.2.2 0 0 1-.073.272c-1.566.904-1.566 3.164 0 4.069a.2.2 0 0 1 .073.271l-.802 1.388a.2.2 0 0 1-.271.073C10.958 10.863 9 11.993 9 13.8a.2.2 0 0 1-.199.2H7.2a.2.2 0 0 1-.2-.2c0-1.808-1.958-2.938-3.524-2.034a.2.2 0 0 1-.272-.073l-.8-1.388a.2.2 0 0 1 .072-.271c1.566-.905 1.566-3.165 0-4.07a.2.2 0 0 1-.073-.27l.801-1.389a.2.2 0 0 1 .272-.072C5.042 5.138 7 4.007 7 2.199c0-.11.089-.199.199-.199M5.5 2.2c0-.94.76-1.7 1.699-1.7H8.8c.94 0 1.7.76 1.7 1.7a.85.85 0 0 0 1.274.735 1.7 1.7 0 0 1 2.32.622l.802 1.388c.469.813.19 1.851-.622 2.32a.85.85 0 0 0 0 1.472 1.7 1.7 0 0 1 .622 2.32l-.802 1.388a1.7 1.7 0 0 1-2.32.622.85.85 0 0 0-1.274.735c0 .939-.76 1.7-1.699 1.7H7.2a1.7 1.7 0 0 1-1.699-1.7.85.85 0 0 0-1.274-.735 1.7 1.7 0 0 1-2.32-.622l-.802-1.388a1.7 1.7 0 0 1 .622-2.32.85.85 0 0 0 0-1.471 1.7 1.7 0 0 1-.622-2.32l.801-1.389a1.7 1.7 0 0 1 2.32-.622A.85.85 0 0 0 5.5 2.2m4 5.8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0M11 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0" clip-rule="evenodd"></path></svg></span></span></button></div></div><div class="dc-doc-page__main"><main class="dc-doc-page__content"><div class="dc-doc-page__under-title-info"><div class="dc-doc-page__page-contributors"></div></div><div class="dc-doc-page__content-mini-toc yfm"><ul><li><a href="api/Search-and-LLM/searchProbe.html#request">Request</a><ul><li><a href="api/Search-and-LLM/searchProbe.html#headers">Headers</a></li><li><a href="api/Search-and-LLM/searchProbe.html#body">Body</a></li></ul></li><li><a href="api/Search-and-LLM/searchProbe.html#responses">Responses</a></li><li><a href="api/Search-and-LLM/searchProbe.html#200-ok">200 OK</a><ul><li><a href="api/Search-and-LLM/searchProbe.html#body1">Body</a></li></ul></li><li><a href="api/Search-and-LLM/searchProbe.html#400-bad-request">400 Bad Request</a><ul><li><a href="api/Search-and-LLM/searchProbe.html#body2">Body</a></li></ul></li><li><a href="api/Search-and-LLM/searchProbe.html#401-unauthorized">401 Unauthorized</a><ul><li><a href="api/Search-and-LLM/searchProbe.html#body3">Body</a></li></ul></li><li><a href="api/Search-and-LLM/searchProbe.html#402-payment-required">402 Payment Required</a><ul><li><a href="api/Search-and-LLM/searchProbe.html#body4">Body</a></li></ul></li><li><a href="api/Search-and-LLM/searchProbe.html#403-forbidden">403 Forbidden</a><ul><li><a href="api/Search-and-LLM/searchProbe.html#body5">Body</a></li></ul></li><li><a href="api/Search-and-LLM/searchProbe.html#404-not-found">404 Not Found</a><ul><li><a href="api/Search-and-LLM/searchProbe.html#body6">Body</a></li></ul></li><li><a href="api/Search-and-LLM/searchProbe.html#422-unprocessable-entity">422 Unprocessable Entity</a><ul><li><a href="api/Search-and-LLM/searchProbe.html#body7">Body</a></li></ul></li><li><a href="api/Search-and-LLM/searchProbe.html#429-too-many-requests">429 Too Many Requests</a><ul><li><a href="api/Search-and-LLM/searchProbe.html#body8">Body</a></li></ul></li><li><a href="api/Search-and-LLM/searchProbe.html#502-bad-gateway">502 Bad Gateway</a><ul><li><a href="api/Search-and-LLM/searchProbe.html#body9">Body</a></li></ul></li><li><a href="api/Search-and-LLM/searchProbe.html#503-service-unavailable">503 Service Unavailable</a><ul><li><a href="api/Search-and-LLM/searchProbe.html#body10">Body</a></li></ul></li></ul></div><div class="dc-doc-page__body dc-doc-page__body_text-size_m yfm" data-html-id="main"><div class="openapi">
+<h1>Проверка наличия релевантного контента (без выдачи фрагментов)</h1>
+
+<p>Требует permission <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-7zydjmhn">query</code>.</p>
+<p>Если тенант работает на эмбеддере партнёра, ошибки эмбеддера отдаются кодами: 502 <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-40543uyp">embedder_auth_failed</code> / <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-8pitpe08">embedder_address_forbidden</code> / <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-97qwssl8">embedder_bad_response</code>, 503 <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-qvfdv9w1">embedder_unavailable</code>.</p>
+<h2 id="request"><a href="api/Search-and-LLM/searchProbe.html#request" class="yfm-anchor yfm-clipboard-anchor" aria-hidden="true"><span class="visually-hidden" data-no-index="true">Request</span></a>Request</h2>
+<div class="openapi__requests">
+<div class="openapi__request__wrapper" style="--method:var(--dc-openapi-methods-post);margin-bottom:12px">
+<div class="openapi__request">
+<p class="openapi__method">POST</p>
+
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs text">https://rag.itees.ru/api/v1/search/probe
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="20">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-20" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-20" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-20.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div>
+<p>Production</p>
+</div>
+<div class="openapi__request__wrapper" style="--method:var(--dc-openapi-methods-post);margin-bottom:12px">
+<div class="openapi__request">
+<p class="openapi__method">POST</p>
+
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs text">https://aic-dev.zabotix.ru/api/v1/search/probe
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="31">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-31" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-31" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-31.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div>
+<p>Dev/staging</p>
+</div>
+</div>
+<h3 id="headers"><a href="api/Search-and-LLM/searchProbe.html#headers" class="yfm-anchor yfm-clipboard-anchor" aria-hidden="true"><span class="visually-hidden" data-no-index="true">Headers</span></a>Headers</h3>
+<table class="json-schema-properties">
+<tbody>
+<tr>
+<td>
+<p><strong>Name</strong></p>
+</td>
+<td>
+<p><strong>Description</strong></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">X-Employee-Id</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string</p>
+<p>ID сотрудника портала Битрикс24, с правами которого искать. Только для ключей портала: ключу <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-uyv6gi7q">employee</code> обязателен, с ключом <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-bcgzijo7">full</code> сужает поиск до прав сотрудника, у остальных клиентов не действует. ID берите из проверенного источника, а не из текста пользователя.</p>
+<p><em class="json-schema-reset json-schema-assertion">Pattern:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-6wx3ef7p">^[0-9]+$</code></p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-gqs2bfod">42</code></p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="openapi-entity">
+<h3 id="body"><a href="api/Search-and-LLM/searchProbe.html#body" class="yfm-anchor yfm-clipboard-anchor" aria-hidden="true"><span class="visually-hidden" data-no-index="true">Body</span></a>Body</h3>
+<details class="yfm-cut"><summary class="yfm-cut-title">application/json</summary><div class="yfm-cut-content">
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"kb_id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"3f1c9e02-df34-4b8a-8c39-6f1b6a0f2b41"</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"query"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"Как настроить сертификат?"</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"top_k"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"min_similarity"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.35</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="87">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-87" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-87" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-87.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div></details><table class="json-schema-properties">
+<tbody>
+<tr>
+<td>
+<p><strong>Name</strong></p>
+</td>
+<td>
+<p><strong>Description</strong></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property json-schema-required">kb_id</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string&lt;uuid&gt;</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-0c557b4q">3f1c9e02-df34-4b8a-8c39-6f1b6a0f2b41</code></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property json-schema-required">query</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string</p>
+<p><em class="json-schema-reset json-schema-assertion">Min length:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-kw5m82pt">1</code></p>
+<p><em class="json-schema-reset json-schema-assertion">Max length:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-mlhiqlps">2048</code></p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-xde6vqwy">Как настроить сертификат?</code></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">min_similarity</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: number</p>
+<p>Порог по косинусному сходству (поле similarity, 0…1), а не по score. search/chunks: фильтр результатов (default 0 — без фильтра); search/probe: порог наличия (default зависит от модели поиска: 0.49 / 0.51 / 0.55 для моделей платформы, 0.52 для Bitrix Embeddings, 0.7 для прочих; фактически применённый возвращается в <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-1v384835">threshold_used</code>).</p>
+<p><em class="json-schema-reset json-schema-assertion">Min value:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-0hbppan6">0</code></p>
+<p><em class="json-schema-reset json-schema-assertion">Max value:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-1kp8oon1">1</code></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">top_k</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: integer</p>
+<p><em class="json-schema-reset json-schema-value">Default:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-qq9qx5iv">8</code></p>
+<p><em class="json-schema-reset json-schema-assertion">Min value:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-bgum1xms">1</code></p>
+<p><em class="json-schema-reset json-schema-assertion">Max value:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-8qga7h0m">50</code></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="responses"><a href="api/Search-and-LLM/searchProbe.html#responses" class="yfm-anchor yfm-clipboard-anchor" aria-hidden="true"><span class="visually-hidden" data-no-index="true">Responses</span></a>Responses</h2>
+<div class="openapi__response__code__200">
+<h2 id="200-ok"><a href="api/Search-and-LLM/searchProbe.html#200-ok" class="yfm-anchor yfm-clipboard-anchor" aria-hidden="true"><span class="visually-hidden" data-no-index="true">200 OK</span></a>200 OK</h2>
+<p>OK</p>
+<div class="openapi-entity">
+<h3 id="body1"><a href="api/Search-and-LLM/searchProbe.html#body1" class="yfm-anchor yfm-clipboard-anchor" aria-hidden="true"><span class="visually-hidden" data-no-index="true">Body</span></a>Body</h3>
+<details class="yfm-cut"><summary class="yfm-cut-title">application/json</summary><div class="yfm-cut-content">
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"data"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">"access_incomplete"</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"found"</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"count"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"max_similarity"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.5</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"threshold_used"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.5</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="204">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-204" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-204" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-204.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div></details><table class="json-schema-properties">
+<tbody>
+<tr>
+<td>
+<p><strong>Name</strong></p>
+</td>
+<td>
+<p><strong>Description</strong></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">data</em></p>
+</td>
+<td class="table-cell">
+<details class="yfm-cut"><summary class="yfm-cut-title"><strong>Type</strong>: object</summary><div class="yfm-cut-content"><table class="json-schema-properties">
+<tbody>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">access_incomplete</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: boolean</p>
+<p>Только <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-do8jxg5p">true</code> и только при поиске от имени сотрудника: права части найденных задач проверить не удалось, они в ответ не вошли. Иначе поля нет.</p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">count</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: integer</p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">found</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: boolean</p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">max_similarity</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: number</p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">threshold_used</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: number</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></details><details class="yfm-cut json-schema-example"><summary class="yfm-cut-title"><strong>Example</strong></summary><div class="yfm-cut-content">
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"access_incomplete"</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"found"</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"count"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"max_similarity"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.5</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"threshold_used"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.5</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="307">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-307" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-307" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-307.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div></details></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="openapi__response__code__400">
+<h2 id="400-bad-request"><a href="api/Search-and-LLM/searchProbe.html#400-bad-request" class="yfm-anchor yfm-clipboard-anchor" aria-hidden="true"><span class="visually-hidden" data-no-index="true">400 Bad Request</span></a>400 Bad Request</h2>
+<p>Тело запроса — невалидный JSON либо не поддаётся разбору<br />
+(Content-Type указан верно, но парсинг тела не удался).</p>
+<div class="openapi-entity">
+<h3 id="body2"><a href="api/Search-and-LLM/searchProbe.html#body2" class="yfm-anchor yfm-clipboard-anchor" aria-hidden="true"><span class="visually-hidden" data-no-index="true">Body</span></a>Body</h3>
+<details class="yfm-cut"><summary class="yfm-cut-title">application/json</summary><div class="yfm-cut-content">
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"error"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">"code"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"validation_failed"</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"message"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"The query field is required."</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"details"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">"query"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-string">"The query field is required."</span>
+      <span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"request_id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"req_9f2a1b3e4c5d"</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"limit"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"current"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"cycle_ends_at"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"2026-08-01T00:00:00+00:00"</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="332">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-332" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-332" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-332.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div></details><table class="json-schema-properties">
+<tbody>
+<tr>
+<td>
+<p><strong>Name</strong></p>
+</td>
+<td>
+<p><strong>Description</strong></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">error</em></p>
+</td>
+<td class="table-cell">
+<details class="yfm-cut"><summary class="yfm-cut-title"><strong>Type</strong>: object</summary><div class="yfm-cut-content"><table class="json-schema-properties">
+<tbody>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property json-schema-required">code</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string</p>
+<p>Машинно-читаемый код ошибки.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-xsmpeduv">validation_failed</code></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property json-schema-required">message</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string</p>
+<p>Человеко-читаемое описание ошибки.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-htnhggj8">The query field is required.</code></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">current</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: integer | null</p>
+<p>Только для 402 quota_exceeded — текущее использование.</p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">cycle_ends_at</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string | null</p>
+<p>Только для 402 quota_exceeded по <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-seiwwrab">queries_per_month</code> — когда обнулится цикл.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-430yugz4">2026-08-01T00:00:00+00:00</code></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">details</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: object | null</p>
+<p>Дополнительные детали (например, ошибки валидации по полям).</p>
+<details class="yfm-cut json-schema-example"><summary class="yfm-cut-title"><strong>Example</strong></summary><div class="yfm-cut-content">
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"query"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">"The query field is required."</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="450">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-450" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-450" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-450.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div></details></td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">limit</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: integer | null</p>
+<p>Только для 402 quota_exceeded — лимит ресурса по тарифу.</p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">request_id</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string | null</p>
+<p>ID запроса для трассировки при обращении в поддержку.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-1lyghpys">req_9f2a1b3e4c5d</code></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></details><details class="yfm-cut json-schema-example"><summary class="yfm-cut-title"><strong>Example</strong></summary><div class="yfm-cut-content">
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"code"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"validation_failed"</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"message"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"The query field is required."</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"details"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">"query"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-string">"The query field is required."</span>
+    <span class="hljs-punctuation">]</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"request_id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"req_9f2a1b3e4c5d"</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"limit"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"current"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"cycle_ends_at"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"2026-08-01T00:00:00+00:00"</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="497">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-497" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-497" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-497.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div></details></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="openapi__response__code__401">
+<h2 id="401-unauthorized"><a href="api/Search-and-LLM/searchProbe.html#401-unauthorized" class="yfm-anchor yfm-clipboard-anchor" aria-hidden="true"><span class="visually-hidden" data-no-index="true">401 Unauthorized</span></a>401 Unauthorized</h2>
+<p>Отсутствует или невалиден Bearer-токен.</p>
+<div class="openapi-entity">
+<h3 id="body3"><a href="api/Search-and-LLM/searchProbe.html#body3" class="yfm-anchor yfm-clipboard-anchor" aria-hidden="true"><span class="visually-hidden" data-no-index="true">Body</span></a>Body</h3>
+<details class="yfm-cut"><summary class="yfm-cut-title">application/json</summary><div class="yfm-cut-content">
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"error"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">"code"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"validation_failed"</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"message"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"The query field is required."</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"details"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">"query"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-string">"The query field is required."</span>
+      <span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"request_id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"req_9f2a1b3e4c5d"</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"limit"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"current"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"cycle_ends_at"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"2026-08-01T00:00:00+00:00"</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="522">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-522" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-522" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-522.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div></details><table class="json-schema-properties">
+<tbody>
+<tr>
+<td>
+<p><strong>Name</strong></p>
+</td>
+<td>
+<p><strong>Description</strong></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">error</em></p>
+</td>
+<td class="table-cell">
+<details class="yfm-cut"><summary class="yfm-cut-title"><strong>Type</strong>: object</summary><div class="yfm-cut-content"><table class="json-schema-properties">
+<tbody>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property json-schema-required">code</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string</p>
+<p>Машинно-читаемый код ошибки.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-jmbfyuy6">validation_failed</code></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property json-schema-required">message</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string</p>
+<p>Человеко-читаемое описание ошибки.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-3yu642ba">The query field is required.</code></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">current</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: integer | null</p>
+<p>Только для 402 quota_exceeded — текущее использование.</p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">cycle_ends_at</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string | null</p>
+<p>Только для 402 quota_exceeded по <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-59nz6h51">queries_per_month</code> — когда обнулится цикл.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-frd0saob">2026-08-01T00:00:00+00:00</code></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">details</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: object | null</p>
+<p>Дополнительные детали (например, ошибки валидации по полям).</p>
+<details class="yfm-cut json-schema-example"><summary class="yfm-cut-title"><strong>Example</strong></summary><div class="yfm-cut-content">
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"query"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">"The query field is required."</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="640">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-640" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-640" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-640.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div></details></td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">limit</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: integer | null</p>
+<p>Только для 402 quota_exceeded — лимит ресурса по тарифу.</p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">request_id</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string | null</p>
+<p>ID запроса для трассировки при обращении в поддержку.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-1ti4tgy1">req_9f2a1b3e4c5d</code></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></details><details class="yfm-cut json-schema-example"><summary class="yfm-cut-title"><strong>Example</strong></summary><div class="yfm-cut-content">
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"code"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"validation_failed"</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"message"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"The query field is required."</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"details"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">"query"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-string">"The query field is required."</span>
+    <span class="hljs-punctuation">]</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"request_id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"req_9f2a1b3e4c5d"</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"limit"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"current"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"cycle_ends_at"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"2026-08-01T00:00:00+00:00"</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="687">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-687" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-687" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-687.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div></details></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="openapi__response__code__402">
+<h2 id="402-payment-required"><a href="api/Search-and-LLM/searchProbe.html#402-payment-required" class="yfm-anchor yfm-clipboard-anchor" aria-hidden="true"><span class="visually-hidden" data-no-index="true">402 Payment Required</span></a>402 Payment Required</h2>
+<p>Месячная квота <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-t6yxrunc">queries_per_month</code> исчерпана для текущего цикла.</p>
+<div class="openapi-entity">
+<h3 id="body4"><a href="api/Search-and-LLM/searchProbe.html#body4" class="yfm-anchor yfm-clipboard-anchor" aria-hidden="true"><span class="visually-hidden" data-no-index="true">Body</span></a>Body</h3>
+<details class="yfm-cut"><summary class="yfm-cut-title">application/json</summary><div class="yfm-cut-content">
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"error"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">"code"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"validation_failed"</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"message"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"The query field is required."</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"details"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">"query"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-string">"The query field is required."</span>
+      <span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"request_id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"req_9f2a1b3e4c5d"</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"limit"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"current"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"cycle_ends_at"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"2026-08-01T00:00:00+00:00"</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="712">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-712" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-712" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-712.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div></details><table class="json-schema-properties">
+<tbody>
+<tr>
+<td>
+<p><strong>Name</strong></p>
+</td>
+<td>
+<p><strong>Description</strong></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">error</em></p>
+</td>
+<td class="table-cell">
+<details class="yfm-cut"><summary class="yfm-cut-title"><strong>Type</strong>: object</summary><div class="yfm-cut-content"><table class="json-schema-properties">
+<tbody>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property json-schema-required">code</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string</p>
+<p>Машинно-читаемый код ошибки.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-4nzh4j4c">validation_failed</code></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property json-schema-required">message</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string</p>
+<p>Человеко-читаемое описание ошибки.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-rtaeg2ks">The query field is required.</code></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">current</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: integer | null</p>
+<p>Только для 402 quota_exceeded — текущее использование.</p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">cycle_ends_at</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string | null</p>
+<p>Только для 402 quota_exceeded по <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-axj968pg">queries_per_month</code> — когда обнулится цикл.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-jkopv2gk">2026-08-01T00:00:00+00:00</code></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">details</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: object | null</p>
+<p>Дополнительные детали (например, ошибки валидации по полям).</p>
+<details class="yfm-cut json-schema-example"><summary class="yfm-cut-title"><strong>Example</strong></summary><div class="yfm-cut-content">
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"query"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">"The query field is required."</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="830">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-830" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-830" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-830.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div></details></td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">limit</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: integer | null</p>
+<p>Только для 402 quota_exceeded — лимит ресурса по тарифу.</p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">request_id</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string | null</p>
+<p>ID запроса для трассировки при обращении в поддержку.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-cnkfn2co">req_9f2a1b3e4c5d</code></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></details><details class="yfm-cut json-schema-example"><summary class="yfm-cut-title"><strong>Example</strong></summary><div class="yfm-cut-content">
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"code"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"validation_failed"</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"message"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"The query field is required."</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"details"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">"query"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-string">"The query field is required."</span>
+    <span class="hljs-punctuation">]</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"request_id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"req_9f2a1b3e4c5d"</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"limit"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"current"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"cycle_ends_at"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"2026-08-01T00:00:00+00:00"</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="877">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-877" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-877" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-877.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div></details></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="openapi__response__code__403">
+<h2 id="403-forbidden"><a href="api/Search-and-LLM/searchProbe.html#403-forbidden" class="yfm-anchor yfm-clipboard-anchor" aria-hidden="true"><span class="visually-hidden" data-no-index="true">403 Forbidden</span></a>403 Forbidden</h2>
+<p>Доступ запрещён по одной из двух причин: у ключа нет прав <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-agjbpp4z">query</code>,<br />
+либо ключ ограничен списком баз знаний (<code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-fe0mq05a">allowed_kb_ids</code>) и<br />
+запрошенная <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-54o755oc">kb_id</code> в него не входит.</p>
+<p>С <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-37cxaqst">X-Employee-Id</code> также: <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-azeh9ndg">employee_not_found</code>, <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-ple7ey5r">disk_employee_unsupported</code>.</p>
+<div class="openapi-entity">
+<h3 id="body5"><a href="api/Search-and-LLM/searchProbe.html#body5" class="yfm-anchor yfm-clipboard-anchor" aria-hidden="true"><span class="visually-hidden" data-no-index="true">Body</span></a>Body</h3>
+<details class="yfm-cut"><summary class="yfm-cut-title">application/json</summary><div class="yfm-cut-content">
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"error"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">"code"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"validation_failed"</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"message"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"The query field is required."</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"details"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">"query"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-string">"The query field is required."</span>
+      <span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"request_id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"req_9f2a1b3e4c5d"</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"limit"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"current"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"cycle_ends_at"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"2026-08-01T00:00:00+00:00"</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="905">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-905" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-905" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-905.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div></details><table class="json-schema-properties">
+<tbody>
+<tr>
+<td>
+<p><strong>Name</strong></p>
+</td>
+<td>
+<p><strong>Description</strong></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">error</em></p>
+</td>
+<td class="table-cell">
+<details class="yfm-cut"><summary class="yfm-cut-title"><strong>Type</strong>: object</summary><div class="yfm-cut-content"><table class="json-schema-properties">
+<tbody>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property json-schema-required">code</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string</p>
+<p>Машинно-читаемый код ошибки.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-bzuyspts">validation_failed</code></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property json-schema-required">message</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string</p>
+<p>Человеко-читаемое описание ошибки.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-7flxjgcz">The query field is required.</code></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">current</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: integer | null</p>
+<p>Только для 402 quota_exceeded — текущее использование.</p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">cycle_ends_at</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string | null</p>
+<p>Только для 402 quota_exceeded по <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-u9rvaog8">queries_per_month</code> — когда обнулится цикл.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-yx12uw66">2026-08-01T00:00:00+00:00</code></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">details</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: object | null</p>
+<p>Дополнительные детали (например, ошибки валидации по полям).</p>
+<details class="yfm-cut json-schema-example"><summary class="yfm-cut-title"><strong>Example</strong></summary><div class="yfm-cut-content">
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"query"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">"The query field is required."</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="1023">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-1023" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-1023" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-1023.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div></details></td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">limit</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: integer | null</p>
+<p>Только для 402 quota_exceeded — лимит ресурса по тарифу.</p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">request_id</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string | null</p>
+<p>ID запроса для трассировки при обращении в поддержку.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-zavx21h7">req_9f2a1b3e4c5d</code></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></details><details class="yfm-cut json-schema-example"><summary class="yfm-cut-title"><strong>Example</strong></summary><div class="yfm-cut-content">
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"code"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"validation_failed"</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"message"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"The query field is required."</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"details"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">"query"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-string">"The query field is required."</span>
+    <span class="hljs-punctuation">]</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"request_id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"req_9f2a1b3e4c5d"</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"limit"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"current"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"cycle_ends_at"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"2026-08-01T00:00:00+00:00"</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="1070">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-1070" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-1070" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-1070.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div></details></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="openapi__response__code__404">
+<h2 id="404-not-found"><a href="api/Search-and-LLM/searchProbe.html#404-not-found" class="yfm-anchor yfm-clipboard-anchor" aria-hidden="true"><span class="visually-hidden" data-no-index="true">404 Not Found</span></a>404 Not Found</h2>
+<p><code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-e0tme0x8">kb_not_found</code> — с <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-hwo645vw">X-Employee-Id</code>: базы нет или она закрыта сотруднику.</p>
+<div class="openapi-entity">
+<h3 id="body6"><a href="api/Search-and-LLM/searchProbe.html#body6" class="yfm-anchor yfm-clipboard-anchor" aria-hidden="true"><span class="visually-hidden" data-no-index="true">Body</span></a>Body</h3>
+<details class="yfm-cut"><summary class="yfm-cut-title">application/json</summary><div class="yfm-cut-content">
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"error"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">"code"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"validation_failed"</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"message"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"The query field is required."</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"details"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">"query"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-string">"The query field is required."</span>
+      <span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"request_id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"req_9f2a1b3e4c5d"</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"limit"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"current"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"cycle_ends_at"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"2026-08-01T00:00:00+00:00"</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="1095">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-1095" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-1095" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-1095.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div></details><table class="json-schema-properties">
+<tbody>
+<tr>
+<td>
+<p><strong>Name</strong></p>
+</td>
+<td>
+<p><strong>Description</strong></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">error</em></p>
+</td>
+<td class="table-cell">
+<details class="yfm-cut"><summary class="yfm-cut-title"><strong>Type</strong>: object</summary><div class="yfm-cut-content"><table class="json-schema-properties">
+<tbody>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property json-schema-required">code</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string</p>
+<p>Машинно-читаемый код ошибки.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-cnu964o9">validation_failed</code></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property json-schema-required">message</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string</p>
+<p>Человеко-читаемое описание ошибки.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-bq2s1yje">The query field is required.</code></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">current</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: integer | null</p>
+<p>Только для 402 quota_exceeded — текущее использование.</p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">cycle_ends_at</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string | null</p>
+<p>Только для 402 quota_exceeded по <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-0h31kwqs">queries_per_month</code> — когда обнулится цикл.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-8xtybgdg">2026-08-01T00:00:00+00:00</code></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">details</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: object | null</p>
+<p>Дополнительные детали (например, ошибки валидации по полям).</p>
+<details class="yfm-cut json-schema-example"><summary class="yfm-cut-title"><strong>Example</strong></summary><div class="yfm-cut-content">
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"query"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">"The query field is required."</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="1213">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-1213" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-1213" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-1213.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div></details></td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">limit</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: integer | null</p>
+<p>Только для 402 quota_exceeded — лимит ресурса по тарифу.</p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">request_id</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string | null</p>
+<p>ID запроса для трассировки при обращении в поддержку.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-pn0hi4c9">req_9f2a1b3e4c5d</code></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></details><details class="yfm-cut json-schema-example"><summary class="yfm-cut-title"><strong>Example</strong></summary><div class="yfm-cut-content">
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"code"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"validation_failed"</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"message"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"The query field is required."</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"details"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">"query"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-string">"The query field is required."</span>
+    <span class="hljs-punctuation">]</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"request_id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"req_9f2a1b3e4c5d"</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"limit"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"current"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"cycle_ends_at"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"2026-08-01T00:00:00+00:00"</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="1260">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-1260" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-1260" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-1260.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div></details></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="openapi__response__code__422">
+<h2 id="422-unprocessable-entity"><a href="api/Search-and-LLM/searchProbe.html#422-unprocessable-entity" class="yfm-anchor yfm-clipboard-anchor" aria-hidden="true"><span class="visually-hidden" data-no-index="true">422 Unprocessable Entity</span></a>422 Unprocessable Entity</h2>
+<p>Ошибка валидации входных данных.</p>
+<div class="openapi-entity">
+<h3 id="body7"><a href="api/Search-and-LLM/searchProbe.html#body7" class="yfm-anchor yfm-clipboard-anchor" aria-hidden="true"><span class="visually-hidden" data-no-index="true">Body</span></a>Body</h3>
+<details class="yfm-cut"><summary class="yfm-cut-title">application/json</summary><div class="yfm-cut-content">
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"error"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">"code"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"validation_failed"</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"message"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"The query field is required."</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"details"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">"query"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-string">"The query field is required."</span>
+      <span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"request_id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"req_9f2a1b3e4c5d"</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"limit"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"current"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"cycle_ends_at"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"2026-08-01T00:00:00+00:00"</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="1285">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-1285" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-1285" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-1285.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div></details><table class="json-schema-properties">
+<tbody>
+<tr>
+<td>
+<p><strong>Name</strong></p>
+</td>
+<td>
+<p><strong>Description</strong></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">error</em></p>
+</td>
+<td class="table-cell">
+<details class="yfm-cut"><summary class="yfm-cut-title"><strong>Type</strong>: object</summary><div class="yfm-cut-content"><table class="json-schema-properties">
+<tbody>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property json-schema-required">code</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string</p>
+<p>Машинно-читаемый код ошибки.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-k2toktvz">validation_failed</code></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property json-schema-required">message</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string</p>
+<p>Человеко-читаемое описание ошибки.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-3mmfrfaf">The query field is required.</code></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">current</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: integer | null</p>
+<p>Только для 402 quota_exceeded — текущее использование.</p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">cycle_ends_at</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string | null</p>
+<p>Только для 402 quota_exceeded по <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-3uhnqtrb">queries_per_month</code> — когда обнулится цикл.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-tx8f6vfl">2026-08-01T00:00:00+00:00</code></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">details</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: object | null</p>
+<p>Дополнительные детали (например, ошибки валидации по полям).</p>
+<details class="yfm-cut json-schema-example"><summary class="yfm-cut-title"><strong>Example</strong></summary><div class="yfm-cut-content">
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"query"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">"The query field is required."</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="1403">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-1403" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-1403" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-1403.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div></details></td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">limit</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: integer | null</p>
+<p>Только для 402 quota_exceeded — лимит ресурса по тарифу.</p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">request_id</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string | null</p>
+<p>ID запроса для трассировки при обращении в поддержку.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-i7013f4i">req_9f2a1b3e4c5d</code></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></details><details class="yfm-cut json-schema-example"><summary class="yfm-cut-title"><strong>Example</strong></summary><div class="yfm-cut-content">
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"code"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"validation_failed"</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"message"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"The query field is required."</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"details"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">"query"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-string">"The query field is required."</span>
+    <span class="hljs-punctuation">]</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"request_id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"req_9f2a1b3e4c5d"</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"limit"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"current"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"cycle_ends_at"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"2026-08-01T00:00:00+00:00"</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="1450">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-1450" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-1450" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-1450.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div></details></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="openapi__response__code__429">
+<h2 id="429-too-many-requests"><a href="api/Search-and-LLM/searchProbe.html#429-too-many-requests" class="yfm-anchor yfm-clipboard-anchor" aria-hidden="true"><span class="visually-hidden" data-no-index="true">429 Too Many Requests</span></a>429 Too Many Requests</h2>
+<p>Превышена частота запросов для этого API-ключа (rate limit, не связан с квотой тарифа).</p>
+<div class="openapi-entity">
+<h3 id="body8"><a href="api/Search-and-LLM/searchProbe.html#body8" class="yfm-anchor yfm-clipboard-anchor" aria-hidden="true"><span class="visually-hidden" data-no-index="true">Body</span></a>Body</h3>
+<details class="yfm-cut"><summary class="yfm-cut-title">application/json</summary><div class="yfm-cut-content">
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"error"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">"code"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"validation_failed"</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"message"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"The query field is required."</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"details"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">"query"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-string">"The query field is required."</span>
+      <span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"request_id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"req_9f2a1b3e4c5d"</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"limit"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"current"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"cycle_ends_at"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"2026-08-01T00:00:00+00:00"</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="1475">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-1475" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-1475" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-1475.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div></details><table class="json-schema-properties">
+<tbody>
+<tr>
+<td>
+<p><strong>Name</strong></p>
+</td>
+<td>
+<p><strong>Description</strong></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">error</em></p>
+</td>
+<td class="table-cell">
+<details class="yfm-cut"><summary class="yfm-cut-title"><strong>Type</strong>: object</summary><div class="yfm-cut-content"><table class="json-schema-properties">
+<tbody>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property json-schema-required">code</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string</p>
+<p>Машинно-читаемый код ошибки.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-cxyipnuz">validation_failed</code></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property json-schema-required">message</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string</p>
+<p>Человеко-читаемое описание ошибки.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-frq1e4vm">The query field is required.</code></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">current</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: integer | null</p>
+<p>Только для 402 quota_exceeded — текущее использование.</p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">cycle_ends_at</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string | null</p>
+<p>Только для 402 quota_exceeded по <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-p9gwbl54">queries_per_month</code> — когда обнулится цикл.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-xe2gj85d">2026-08-01T00:00:00+00:00</code></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">details</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: object | null</p>
+<p>Дополнительные детали (например, ошибки валидации по полям).</p>
+<details class="yfm-cut json-schema-example"><summary class="yfm-cut-title"><strong>Example</strong></summary><div class="yfm-cut-content">
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"query"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">"The query field is required."</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="1593">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-1593" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-1593" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-1593.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div></details></td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">limit</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: integer | null</p>
+<p>Только для 402 quota_exceeded — лимит ресурса по тарифу.</p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">request_id</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string | null</p>
+<p>ID запроса для трассировки при обращении в поддержку.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-zzh9yrk1">req_9f2a1b3e4c5d</code></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></details><details class="yfm-cut json-schema-example"><summary class="yfm-cut-title"><strong>Example</strong></summary><div class="yfm-cut-content">
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"code"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"validation_failed"</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"message"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"The query field is required."</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"details"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">"query"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-string">"The query field is required."</span>
+    <span class="hljs-punctuation">]</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"request_id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"req_9f2a1b3e4c5d"</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"limit"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"current"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"cycle_ends_at"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"2026-08-01T00:00:00+00:00"</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="1640">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-1640" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-1640" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-1640.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div></details></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="openapi__response__code__502">
+<h2 id="502-bad-gateway"><a href="api/Search-and-LLM/searchProbe.html#502-bad-gateway" class="yfm-anchor yfm-clipboard-anchor" aria-hidden="true"><span class="visually-hidden" data-no-index="true">502 Bad Gateway</span></a>502 Bad Gateway</h2>
+<p>Эмбеддер не смог построить вектор. Коды: <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-7dtb6ejn">embedder_auth_failed</code> (ключ эмбеддера отвергнут, 401/403), <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-plfjdpfi">embedder_address_forbidden</code> (адрес эмбеддера запрещён: приватный, loopback, metadata), <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-sa51wj98">embedder_bad_response</code> (ответ не по форме OpenAI, редирект, прочий 4xx). Тихого пустого результата нет.</p>
+<div class="openapi-entity">
+<h3 id="body9"><a href="api/Search-and-LLM/searchProbe.html#body9" class="yfm-anchor yfm-clipboard-anchor" aria-hidden="true"><span class="visually-hidden" data-no-index="true">Body</span></a>Body</h3>
+<details class="yfm-cut"><summary class="yfm-cut-title">application/json</summary><div class="yfm-cut-content">
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"error"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">"code"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"validation_failed"</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"message"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"The query field is required."</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"details"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">"query"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-string">"The query field is required."</span>
+      <span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"request_id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"req_9f2a1b3e4c5d"</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"limit"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"current"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"cycle_ends_at"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"2026-08-01T00:00:00+00:00"</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="1665">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-1665" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-1665" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-1665.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div></details><table class="json-schema-properties">
+<tbody>
+<tr>
+<td>
+<p><strong>Name</strong></p>
+</td>
+<td>
+<p><strong>Description</strong></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">error</em></p>
+</td>
+<td class="table-cell">
+<details class="yfm-cut"><summary class="yfm-cut-title"><strong>Type</strong>: object</summary><div class="yfm-cut-content"><table class="json-schema-properties">
+<tbody>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property json-schema-required">code</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string</p>
+<p>Машинно-читаемый код ошибки.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-l3p01rlp">validation_failed</code></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property json-schema-required">message</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string</p>
+<p>Человеко-читаемое описание ошибки.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-6w3hqif0">The query field is required.</code></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">current</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: integer | null</p>
+<p>Только для 402 quota_exceeded — текущее использование.</p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">cycle_ends_at</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string | null</p>
+<p>Только для 402 quota_exceeded по <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-a3eyzobd">queries_per_month</code> — когда обнулится цикл.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-5ki9r1e9">2026-08-01T00:00:00+00:00</code></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">details</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: object | null</p>
+<p>Дополнительные детали (например, ошибки валидации по полям).</p>
+<details class="yfm-cut json-schema-example"><summary class="yfm-cut-title"><strong>Example</strong></summary><div class="yfm-cut-content">
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"query"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">"The query field is required."</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="1783">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-1783" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-1783" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-1783.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div></details></td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">limit</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: integer | null</p>
+<p>Только для 402 quota_exceeded — лимит ресурса по тарифу.</p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">request_id</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string | null</p>
+<p>ID запроса для трассировки при обращении в поддержку.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-lafkwr02">req_9f2a1b3e4c5d</code></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></details><details class="yfm-cut json-schema-example"><summary class="yfm-cut-title"><strong>Example</strong></summary><div class="yfm-cut-content">
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"code"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"validation_failed"</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"message"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"The query field is required."</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"details"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">"query"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-string">"The query field is required."</span>
+    <span class="hljs-punctuation">]</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"request_id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"req_9f2a1b3e4c5d"</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"limit"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"current"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"cycle_ends_at"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"2026-08-01T00:00:00+00:00"</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="1830">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-1830" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-1830" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-1830.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div></details></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="openapi__response__code__503">
+<h2 id="503-service-unavailable"><a href="api/Search-and-LLM/searchProbe.html#503-service-unavailable" class="yfm-anchor yfm-clipboard-anchor" aria-hidden="true"><span class="visually-hidden" data-no-index="true">503 Service Unavailable</span></a>503 Service Unavailable</h2>
+<p>Эмбеддер партнёра недоступен (сеть, таймаут, 5xx): <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-jrxgw7yf">embedder_unavailable</code>. Повторите позже.</p>
+<div class="openapi-entity">
+<h3 id="body10"><a href="api/Search-and-LLM/searchProbe.html#body10" class="yfm-anchor yfm-clipboard-anchor" aria-hidden="true"><span class="visually-hidden" data-no-index="true">Body</span></a>Body</h3>
+<details class="yfm-cut"><summary class="yfm-cut-title">application/json</summary><div class="yfm-cut-content">
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"error"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">"code"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"validation_failed"</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"message"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"The query field is required."</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"details"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">"query"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-string">"The query field is required."</span>
+      <span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"request_id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"req_9f2a1b3e4c5d"</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"limit"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"current"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"cycle_ends_at"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"2026-08-01T00:00:00+00:00"</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="1855">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-1855" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-1855" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-1855.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div></details><table class="json-schema-properties">
+<tbody>
+<tr>
+<td>
+<p><strong>Name</strong></p>
+</td>
+<td>
+<p><strong>Description</strong></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">error</em></p>
+</td>
+<td class="table-cell">
+<details class="yfm-cut"><summary class="yfm-cut-title"><strong>Type</strong>: object</summary><div class="yfm-cut-content"><table class="json-schema-properties">
+<tbody>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property json-schema-required">code</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string</p>
+<p>Машинно-читаемый код ошибки.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-jjw50h1y">validation_failed</code></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property json-schema-required">message</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string</p>
+<p>Человеко-читаемое описание ошибки.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-lg0lsxpd">The query field is required.</code></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">current</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: integer | null</p>
+<p>Только для 402 quota_exceeded — текущее использование.</p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">cycle_ends_at</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string | null</p>
+<p>Только для 402 quota_exceeded по <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-naqz5zwx">queries_per_month</code> — когда обнулится цикл.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-86qx1paq">2026-08-01T00:00:00+00:00</code></p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">details</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: object | null</p>
+<p>Дополнительные детали (например, ошибки валидации по полям).</p>
+<details class="yfm-cut json-schema-example"><summary class="yfm-cut-title"><strong>Example</strong></summary><div class="yfm-cut-content">
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"query"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">"The query field is required."</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="1973">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-1973" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-1973" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-1973.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div></details></td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">limit</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: integer | null</p>
+<p>Только для 402 quota_exceeded — лимит ресурса по тарифу.</p>
+</td>
+</tr>
+<tr>
+<td class="table-cell">
+<p><em class="json-schema-reset json-schema-property">request_id</em></p>
+</td>
+<td class="table-cell">
+<p><strong>Type</strong>: string | null</p>
+<p>ID запроса для трассировки при обращении в поддержку.</p>
+<p><em class="json-schema-reset json-schema-example">Example:</em> <code class="yfm-clipboard-inline-code" role="button" tabindex="0" id="inline-code-id-d07gqtla">req_9f2a1b3e4c5d</code></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></details><details class="yfm-cut json-schema-example"><summary class="yfm-cut-title"><strong>Example</strong></summary><div class="yfm-cut-content">
+    <div class="yfm-code-floating-container">
+        <pre><code class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"code"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"validation_failed"</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"message"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"The query field is required."</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"details"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">"query"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-string">"The query field is required."</span>
+    <span class="hljs-punctuation">]</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"request_id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"req_9f2a1b3e4c5d"</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"limit"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"current"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"cycle_ends_at"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"2026-08-01T00:00:00+00:00"</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+
+        <div class="yfm-code-floating">
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button yfm-code-button yfm-wrapping-button" tabindex="-1" type="button" data-tabindex="0">
+            <span class="g-button__icon">
+            <span class="g-button__icon-inner"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="g-icon" fill="currentColor" stroke="none" aria-hidden="true">
+                <svg class="yfm-code-icon yfm-wrapping-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
+                    <path fill="currentColor" fill-rule="evenodd" d="M2.47 11.28a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 1.06L4.81 10H9a3.25 3.25 0 0 0 0-6.5H8A.75.75 0 0 1 8 2h1a4.75 4.75 0 1 1 0 9.5H4.81l1.72 1.72a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd">
+                    </path>
+                </svg>
+            </svg></span>
+            </span>
+        </button>
+            <button role="button" class="g-button g-button_view_flat g-button_size_m g-button_pin_round-round g-md-viewer-code-button  yfm-code-button yfm-clipboard-button">
+                <span class="g-button__icon g-clipboard-button__icon">
+                <span class="g-button__icon-inner">
+                <svg width="16" height="16" viewBox="0 0 24 24" class="yfm-code-icon yfm-clipboard-icon" data-animation="2020">
+                    <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path>
+                    <path stroke="currentColor" fill="transparent" stroke-width="1.5" d="M9.5 13l3 3l5 -5" visibility="hidden">
+                        <animate id="visibileAnimation-2020" attributeName="visibility" from="hidden" to="visible" dur="0.2s" fill="freeze" begin></animate>
+                        <animate id="hideAnimation-2020" attributeName="visibility" from="visible" to="hidden" dur="1s" begin="visibileAnimation-2020.end+1" fill="freeze"></animate>
+                    </path>
+                </svg>
+                </span>
+                </span>
+            </button>
+        </div>
+    </div>
+</div></details></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div></main><div class="dc-nav-toc-panel dc-doc-page__toc-nav-panel"><div class="dc-nav-toc-panel__content"><div class="dc-nav-toc-panel__control dc-nav-toc-panel__control_left"><div class="dc-nav-toc-panel__control-hint">Предыдущая</div><div class="dc-nav-toc-panel__control-text"><a href="api/Search-and-LLM/searchChunks.html" target="_self" class="dc-nav-toc-panel__link" data-router-shallow="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg><div class="dc-nav-toc-panel__control-name">Поиск релевантных фрагментов в базе знаний</div></a></div></div><div class="dc-nav-toc-panel__control dc-nav-toc-panel__control_right"><div class="dc-nav-toc-panel__control-hint">Следующая</div><div class="dc-nav-toc-panel__control-text"><a href="api/Search-and-LLM/searchObjects.html" target="_self" class="dc-nav-toc-panel__link" data-router-shallow="true"><div class="dc-nav-toc-panel__control-name">Объектный поиск (задачи / Smart Process) с фильтрами</div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M1.25 8A.75.75 0 0 1 2 7.25h10.19L9.47 4.53a.75.75 0 0 1 1.06-1.06l4 4a.75.75 0 0 1 0 1.06l-4 4a.75.75 0 1 1-1.06-1.06l2.72-2.72H2A.75.75 0 0 1 1.25 8" clip-rule="evenodd"></path></svg></a></div></div></div></div></div><div class="dc-doc-layout__desktop-only"></div></div></div></div></div></div></div></div></div></div></div></main></div></div></div></div></div>
+        <script type="application/json" id="diplodoc-state">
+            {"data":{"leading":false,"meta":{"metadata":[{"name":"generator","content":"Diplodoc Platform v5.73.3"}],"style":[],"script":[],"vcsPath":"api/Search-and-LLM/searchProbe.md"},"headings":[{"title":"Request","href":"api/Search-and-LLM/searchProbe.html#request","level":2,"items":[{"title":"Headers","href":"api/Search-and-LLM/searchProbe.html#headers","level":3},{"title":"Body","href":"api/Search-and-LLM/searchProbe.html#body","level":3}]},{"title":"Responses","href":"api/Search-and-LLM/searchProbe.html#responses","level":2},{"title":"200 OK","href":"api/Search-and-LLM/searchProbe.html#200-ok","level":2,"items":[{"title":"Body","href":"api/Search-and-LLM/searchProbe.html#body1","level":3}]},{"title":"400 Bad Request","href":"api/Search-and-LLM/searchProbe.html#400-bad-request","level":2,"items":[{"title":"Body","href":"api/Search-and-LLM/searchProbe.html#body2","level":3}]},{"title":"401 Unauthorized","href":"api/Search-and-LLM/searchProbe.html#401-unauthorized","level":2,"items":[{"title":"Body","href":"api/Search-and-LLM/searchProbe.html#body3","level":3}]},{"title":"402 Payment Required","href":"api/Search-and-LLM/searchProbe.html#402-payment-required","level":2,"items":[{"title":"Body","href":"api/Search-and-LLM/searchProbe.html#body4","level":3}]},{"title":"403 Forbidden","href":"api/Search-and-LLM/searchProbe.html#403-forbidden","level":2,"items":[{"title":"Body","href":"api/Search-and-LLM/searchProbe.html#body5","level":3}]},{"title":"404 Not Found","href":"api/Search-and-LLM/searchProbe.html#404-not-found","level":2,"items":[{"title":"Body","href":"api/Search-and-LLM/searchProbe.html#body6","level":3}]},{"title":"422 Unprocessable Entity","href":"api/Search-and-LLM/searchProbe.html#422-unprocessable-entity","level":2,"items":[{"title":"Body","href":"api/Search-and-LLM/searchProbe.html#body7","level":3}]},{"title":"429 Too Many Requests","href":"api/Search-and-LLM/searchProbe.html#429-too-many-requests","level":2,"items":[{"title":"Body","href":"api/Search-and-LLM/searchProbe.html#body8","level":3}]},{"title":"502 Bad Gateway","href":"api/Search-and-LLM/searchProbe.html#502-bad-gateway","level":2,"items":[{"title":"Body","href":"api/Search-and-LLM/searchProbe.html#body9","level":3}]},{"title":"503 Service Unavailable","href":"api/Search-and-LLM/searchProbe.html#503-service-unavailable","level":2,"items":[{"title":"Body","href":"api/Search-and-LLM/searchProbe.html#body10","level":3}]}],"title":""},"router":{"pathname":"api/Search-and-LLM/searchProbe","depth":3,"base":"../../"},"lang":"ru","langs":["ru"],"viewerInterface":{"toc":true,"search":true,"feedback":true,"gallery":true,"markdownActions":"none"},"search":{"enabled":true,"provider":"local","hiddenPolicy":false,"api":"_search/api.js","link":"_search/ru/index.html","tags":[]}}
+        </script>
+        <script type="application/javascript">
+            const data = document.querySelector('script#diplodoc-state');
+            window.__DATA__ = JSON.parse((function unescape(string) {
+                return string.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+              })(data.innerText));
+            window.STATIC_CONTENT = true;
+        </script>
+        <script type="application/javascript" defer src="toc.js"></script>
+        <script type="application/javascript" defer src="_search/ru/1798128583883-resources.js"></script>
+        <script type="application/javascript" defer src="_bundle/app-e8be0dbd7a11914a.js"></script>
+        <script type="application/javascript" defer src="_bundle/vendor-e106a6d872492683.js"></script>
+        <script type="application/javascript" defer src="_bundle/react-869ecca253e3f1ec.js"></script>
+        
+    </body>
+</html>
