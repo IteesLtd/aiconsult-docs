@@ -7,6 +7,8 @@ items:
     items:
       - name: "Быстрый старт"
         href: articles/quickstart.md
+      - name: "Как подключить чат-бота"
+        href: articles/chat-bot.md
       - name: "Аутентификация"
         href: articles/auth.md
       - name: "Поиск: фрагменты vs объекты"
